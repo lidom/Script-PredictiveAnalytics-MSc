@@ -1809,6 +1809,8 @@ c^{\top}Ac< 0 < \tilde{c}^{\top}{A\tilde{c}}.
 $$
 In this case, the matrix $A$ is neither positive semi-definite nor negative semi-definite.
 
+
+<!-- 
 ## Matrix Calculus {#sec-MAcalculus}
 
 Let $f(\beta_1, \ldots, \beta_K) = f(\beta)$ be a twice-differentiable real-valued function of the vector $\beta = (\beta_1, \ldots, \beta_K)^{\top}.$ Two types of functions frequently appear in econometrics:
@@ -1879,7 +1881,8 @@ $$
   &\frac{\partial^2 f}{\partial{\beta }\partial {\beta}^{\top}}(b) < 0 \quad \text{for a maximum at} \ b.
 \end{aligned}
 $$
-Here, "$> 0$" means positive definite and "$< 0$" means negative definite (see @sec-MAfurther).
+Here, "$> 0$" means positive definite and "$< 0$" means negative definite (see @sec-MAfurther). 
+-->
 
 ## Exercises
 
