@@ -1,0 +1,61 @@
+<<echo=FALSE, results=hide>>=
+## Script: Example "Advertising in Euro and in US-Dollar", Section "Column Rank",
+##         Overview "Full rank, nonsingular, nonzero determinant, invertible",
+##         and Running Example (Part 5)
+repeat {
+  online <- sample(1:6, 5, replace = TRUE)
+  prnt   <- sample(1:6, 5, replace = TRUE)
+  if (qr(cbind(1, online, prnt))$rank == 3) break
+}
+total <- online + prnt
+@
+
+\begin{question}
+\textbf{Linear Dependence and Rank} (Script: Example ``Advertising in Euro and in US-Dollar'' and Section ``Column Rank'')
+
+For $n=5$ stores, a data set records the online advertising expenses, the print advertising expenses, and the total advertising expenses (all in 1000 Euro). Together with the column of $1$s for the intercept, this gives the $(5\times 4)$ data matrix
+$$
+X=\begin{pmatrix}x_1 & x_2 & x_3 & x_4\end{pmatrix}
+=\begin{pmatrix}
+1 & \Sexpr{online[1]} & \Sexpr{prnt[1]} & \Sexpr{total[1]}\\
+1 & \Sexpr{online[2]} & \Sexpr{prnt[2]} & \Sexpr{total[2]}\\
+1 & \Sexpr{online[3]} & \Sexpr{prnt[3]} & \Sexpr{total[3]}\\
+1 & \Sexpr{online[4]} & \Sexpr{prnt[4]} & \Sexpr{total[4]}\\
+1 & \Sexpr{online[5]} & \Sexpr{prnt[5]} & \Sexpr{total[5]}
+\end{pmatrix},
+$$
+where $x_2$ contains the online, $x_3$ the print, and $x_4$ the total advertising expenses. The first three columns $x_1,x_2,x_3$ are linearly independent. Which of the following statements is correct?
+\begin{answerlist}
+  \item $\operatorname{rank}(X)=3$. Thus, $X^{\top}X$ is singular, and the OLS estimator $\hat\beta=(X^{\top}X)^{-1}X^{\top}Y$ cannot be computed.
+  \item $\operatorname{rank}(X)=4$, since the four columns of $X$ all contain different numbers. Thus, $X^{\top}X$ is invertible.
+  \item $\operatorname{rank}(X)=5$, since $X$ contains the data of five stores.
+  \item $\operatorname{rank}(X)=3$. Nevertheless, $X^{\top}X$ is invertible, since $X^{\top}X$ is a square $(4\times 4)$ matrix.
+\end{answerlist}
+\end{question}
+
+\begin{solution}
+The total expenses are the sum of the online and the print expenses, i.e., $x_4=x_2+x_3$. For instance, for store 1: $\Sexpr{online[1]}+\Sexpr{prnt[1]}=\Sexpr{total[1]}$. Thus, $x_4$ is a linear combination of the other columns:
+\begin{align*}
+x_4&=0\,x_1+1\,x_2+1\,x_3\\[1ex]
+\Leftrightarrow\quad 0\,x_1+1\,x_2+1\,x_3-1\,x_4&=0\\[1ex]
+\Leftrightarrow\quad X\lambda&=0\quad\text{with}\quad\lambda=\begin{pmatrix}0\\1\\1\\-1\end{pmatrix}\neq 0.
+\end{align*}
+So, the four columns of $X$ are linearly dependent. Since $x_1,x_2,x_3$ are linearly independent, exactly three columns are linearly independent, i.e.,
+$$
+\operatorname{rank}(X)=3<4=K.
+$$
+By the rank property $\operatorname{rank}(X^{\top}X)=\operatorname{rank}(X)$, also the $(4\times 4)$ matrix $X^{\top}X$ has rank $3<4$. Thus, $X^{\top}X$ does not have full rank, i.e., it is singular ($\det(X^{\top}X)=0$) and not invertible.
+
+\textbf{In words:} The total expenses contain no new information. To compute the OLS estimator, we must drop one of the three advertising columns, e.g., $x_4$.
+\begin{answerlist}
+  \item True.
+  \item False. The rank does not count columns with different numbers. It counts linearly \emph{independent} columns. $x_4=x_2+x_3$ carries no new information.
+  \item False. The rank of an $(n\times K)$ matrix is at most $\min(n,K)=\min(5,4)=4$. Moreover, the rank counts linearly independent \emph{columns}, not rows (stores).
+  \item False. Only nonsingular square matrices are invertible. A square matrix with $\operatorname{rank}(X^{\top}X)=3<4$ is singular.
+\end{answerlist}
+\end{solution}
+
+\exname{Linear Dependence and Rank}
+\extype{schoice}
+\exsolution{1000}
+\exshuffle{4}

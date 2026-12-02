@@ -73,3 +73,13 @@ exercises_ch3 <- c("Ch3_01_SampleMean_BiasVarMSE.Rnw",
 ##   Ch3_10_MC_ComputeMCApproximations.Rnw
 
 make_sheet(exercises_ch3, chapter = 3, title = "Estimation Theory and Monte Carlo Simulations", seed = 2026)
+
+
+## Chapter 4: Interlude: Matrix Algebra ########################################
+exercises_ch4 <- c("Ch4_01_RunningExample_OLS.Rnw",
+                   "Ch4_02_MC_Dimensions.Rnw",
+                   "Ch4_03_MC_RankDependence.Rnw",
+                   "Ch4_04_MC_Inverse2x2.Rnw",
+                   "Ch4_05_SimplifyMatrixExpressions.Rnw")
+
+make_sheet(exercises_ch4, chapter = 4, title = "Interlude: Matrix Algebra", seed = 2026)

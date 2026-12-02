@@ -16,36 +16,33 @@ This interlude provides the tools to read these two formulas:
 * @sec-MAbasics: What are the vectors $Y,$ $\beta,$ $\varepsilon,$ the matrix $X,$ and its transpose $X^{\top}$?
 * @sec-MAsums: What do $X\beta$ and $X^{\top}X$ mean?
 * @sec-MArank: When does the inverse $\left(X^{\top}X\right)^{-1}$ exist?
-* @sec-MAfurther: Two matrix properties we need to study the OLS estimator.
-* @sec-MAcalculus: Where does the formula for $\hat\beta$ come from?
-
+* @sec-MAfurther: Two matrix properties we need later to study the OLS estimator (for reference only).
+* @sec-MAcalculus: Which tools do we need to derive the formula for $\hat\beta$ in @sec-MLR?
 
 ## Basic Definitions {#sec-MAbasics}
 
-Let's start with some basic definitions and specific examples.
+Let's start with some basic definitions and examples.
 
-### Scalar, Vector and Matrix 
+### Scalar, Vector, and Matrix
 
-A **scalar** $a$ is a single real number. We write $a \in \mathbb R$.
+**Scalar:** A **scalar** $a$ is a single real number. We write $a \in \mathbb R.$
 
-A **vector** $a$ of dimension $n$ is an $(n \times 1)$ list of
-real numbers 
+**Vector:** A **vector** $a$ of dimension $n$ (or of length $n$) is a list of $n$ real numbers, written below each other:
 $$
 a = \begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{pmatrix}.
-$$ 
-By default, when we refer to a vector, we always mean a **column
-vector**. We write $a \in \mathbb R^n$. 
+$$
+We write $a \in \mathbb R^n.$
 
-The value $a_i$ is called $i$-th entry or $i$-th component of $a$. 
+**Column Vector:** Since its entries are written below each other, $a$ is an $(n\times 1)$ **column vector**. By default, a vector is always a column vector.
 
-A scalar is a (degenerated) vector of length 1. 
+**Entry:** The value $a_i$ is called the $i$-th **entry** or the $i$-th **component** of $a$.
 
-A row vector of length $n$ is written as
+**Row Vector:** A **row vector** $b$ of length $n$ is a $(1\times n)$ list of $n$ real numbers, written next to each other:
 $$
 b = (b_1, \ldots, b_n).
 $$
 
-A **matrix** $A$ of dimension (or order) $(n \times K)$ is a rectangular array of real numbers 
+**Matrix:** A **matrix** $A$ of dimension $(n \times K)$ is a rectangular table of real numbers
 $$
 A =\begin{pmatrix}
              a_{11} & a_{12} & \cdots & a_{1K}\\
@@ -53,61 +50,116 @@ A =\begin{pmatrix}
              \vdots & \vdots &       & \vdots\\
              a_{n1} & a_{n2} & \cdots & a_{nK}
 \end{pmatrix}
-$$ 
-with $n$ rows and $K$ columns. We write $A \in \mathbb R^{n \times K}$. 
+$$
+with $n$ rows and $K$ columns. We write $A \in \mathbb R^{n \times K}.$
 
+**Entry:** The value $a_{ij}$ is called the $(i,j)$-th **entry** or the $(i,j)$-th **component** of $A$. It is the number in row $i$ and column $j$ of $A.$ We also write $(A)_{i,j}$ for the $(i,j)$-th entry of $A.$
 
-The value $a_{ij}$ is called $(i,j)$-th entry or $(i,j)$-th component of $A$. 
+::: {.callout-tip appearance="minimal"}
+::: {.spaced-list}
+* A scalar can be viewed as a vector of length $1,$ or as a matrix of dimension $(1 \times 1).$
+* A (column) vector of length $n$ can be viewed as an $(n \times 1)$ matrix.
+:::
+:::
 
-We also use the notation $(A)_{i,j}$ to denote the $(i,j)$-th entry. 
-
-A (column) vector of length $n$ is an $(n \times 1)$ matrix. 
-
-A row vector of length $n$ is a $(1 \times n)$ matrix. 
-
-A scalar is a (degenerated) matrix of dimension $(1 \times 1)$.
-
-<!-- 
+<!--
 We may describe a matrix $A$ by its column or row vectors as
 $$
-A = \begin{pmatrix} a_1 & a_2 & \ldots & a_K \end{pmatrix} 
+A = \begin{pmatrix} a_1 & a_2 & \ldots & a_K \end{pmatrix}
 = \begin{pmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{pmatrix},
-$$ 
-where 
+$$
+where
 $$
 a_i = \begin{pmatrix} a_{1i} \\ \vdots \\ a_{ni} \end{pmatrix}
-$$ 
-is the $i$-th column of $A$ and 
+$$
+is the $i$-th column of $A$ and
 $$
 \alpha_i = (a_{i1}, \ldots, a_{iK})
-$$ 
-is the $i$-th row. 
+$$
+is the $i$-th row.
 -->
 
+**In R and Python:** In `R`, a vector created with `c()` is treated as a column vector in matrix computations. In Python, a `numpy` vector created with `np.array()` has no orientation, i.e., it is neither a column nor a row vector. Moreover, `R` fills a matrix column by column, whereas `numpy` fills it row by row.
 
+::: {.panel-tabset}
 
+## R
+
+```{r}
+## A vector of length 4
+a <- c(6, 7, 10, 15)
+a
+
+## Number of entries of a
+length(a)
+
+## The 3rd entry of a
+a[3]
+
+## a as an explicit (4 x 1) column vector
+matrix(a, ncol = 1)
+
+## A (3 x 2) matrix (R fills the matrix column by column)
+A <- matrix(c(1, 4, 7, 2, 5, 8), nrow = 3, ncol = 2)
+A
+
+## The (3,2)-entry of A
+A[3, 2]
+
+## Number of rows and columns of A
+dim(A)
+```
+
+## Python
+
+```python
+import numpy as np
+
+## A vector of length 4
+a = np.array([6, 7, 10, 15])
+print(a)
+
+## Number of entries of a
+print(len(a))
+
+## The 3rd entry of a (Python starts counting at 0)
+print(a[2])
+
+## a as an explicit (4 x 1) column vector
+print(a.reshape(-1, 1))
+
+## A (3 x 2) matrix (numpy fills the matrix row by row)
+A = np.array([[1, 2],
+              [4, 5],
+              [7, 8]])
+print(A)
+
+## The (3,2)-entry of A (Python starts counting at 0)
+print(A[2, 1])
+
+## Number of rows and columns of A
+print(A.shape)
+```
+:::
 
 ### Some Specific Matrices
 
-**Square Matrix:** A matrix is called **square matrix** if the numbers of rows and columns
-coincide, i.e., $n=K.$ For instance, 
+**Square Matrix:** A matrix is called a **square matrix** if its numbers of rows and columns coincide, i.e., $n=K.$ For instance,
 $$
-{B} = \begin{pmatrix}1 & 2 \\ 3 & 4 \end{pmatrix}
-$$ 
-is a $(2\times 2)$ square matrix. 
-
-
-**Diagonal Matrix** A square matrix is called **diagonal matrix** if all off-diagonal elements are zero.
+B = \begin{pmatrix}1 & 2 \\ 3 & 4 \end{pmatrix}
 $$
-{C} = \begin{pmatrix}1 & 0 \\ 0 & 4 \end{pmatrix}
-$$ 
+is a $(2\times 2)$ square matrix.
+
+**Diagonal Matrix:** A square matrix is called a **diagonal matrix** if all its off-diagonal entries are zero. For instance,
+$$
+C = \begin{pmatrix}1 & 0 \\ 0 & 4 \end{pmatrix}
+$$
 is a diagonal matrix. We also write
 $$
-C = \mathop{\mathrm{diag}}(1,4). 
-$$ 
+C = \mathop{\mathrm{diag}}(1,4).
+$$
 
-
-The $(K \times K)$ diagonal matrix 
+**Identity Matrix:** The $(K \times K)$ diagonal matrix
 $$
 {I}_K=
       \begin{pmatrix}
@@ -116,55 +168,92 @@ $$
       \vdots & \vdots & \ddots & \vdots\\
       0      & 0      & \cdots & 1
       \end{pmatrix} = \mathop{\mathrm{diag}}(1, \ldots, 1)
-$$ 
-is called **identity matrix** of dimension $K.$ The $(n \times K)$ matrix
+$$
+is called the **identity matrix** of dimension $K.$
+
+**Zero Matrix:** The $(n \times K)$ matrix
 $$
 \underset{(n\times K)}{0}\;=0=\begin{pmatrix}
              0      & \cdots & 0\\
             \vdots &  \ddots      & \vdots\\
             0      & \cdots & 0
        \end{pmatrix}
-$$ 
-is called **zero matrix**. 
+$$
+is called the **zero matrix**.
 
-
-The **zero (column) vector** of length $n$ is
+**Zero Vector:** The **zero (column) vector** of length $n$ is
 $$
 \underset{(n\times 1)}{0}\; =0
        =\begin{pmatrix}
              0   \\
             \vdots \\
-            0 
+            0
        \end{pmatrix}.
-$$ 
+$$
 
 ::: {.callout-tip appearance="minimal"}
-If the dimensions become clear from the context, we omit the dimension-indices and write $I$ for the identity matrix and $0$ for the zero matrix or zero vector.
+If the dimensions are clear from the context, we omit the dimension indices and write $I$ for the identity matrix and $0$ for the zero matrix or zero vector.
+:::
+
+**In R and Python:**
+
+::: {.panel-tabset}
+
+## R
+
+```{r}
+## Diagonal matrix C = diag(1, 4)
+diag(c(1, 4))
+
+## (3 x 3) identity matrix
+diag(1, nrow = 3)
+
+## (2 x 5) zero matrix
+matrix(0, nrow = 2, ncol = 5)
+
+## Zero vector of length 4
+rep(0, 4)
+```
+
+## Python
+
+```python
+import numpy as np
+
+## Diagonal matrix C = diag(1, 4)
+print(np.diag([1, 4]))
+
+## (3 x 3) identity matrix
+print(np.eye(3))
+
+## (2 x 5) zero matrix
+print(np.zeros((2, 5)))
+
+## Zero vector of length 4
+print(np.zeros(4))
+```
 :::
 
 ### Transposition
 
-The **transpose** $A^{\top}$ of the matrix $A$ is
-obtained by flipping rows and columns on the main diagonal:
+**Transpose:** The **transpose** $A^{\top}$ of the matrix $A$ is obtained by turning the columns of $A$ into rows (and the rows into columns), i.e., by mirroring $A$ at its main diagonal:
 $$
 A =\begin{pmatrix}
-             a_{11} & a_{12} & \cdots & a_{1K}\\
-             a_{21} & a_{22} & \cdots & a_{2K}\\
-             \vdots & \vdots &       & \vdots\\
-             a_{n1} & a_{n2} & \cdots & a_{nK}
+             {\color{teal}{a_{11}}} & a_{12} & \cdots & a_{1K}\\
+             {\color{teal}{a_{21}}} & a_{22} & \cdots & a_{2K}\\
+             {\color{teal}{\vdots}} & \vdots &       & \vdots\\
+             {\color{teal}{a_{n1}}} & a_{n2} & \cdots & a_{nK}
 \end{pmatrix}
-$$ 
-$$
+\quad\Rightarrow\quad
 {A}^{\top}=\begin{pmatrix}
-    a_{11} & a_{21} & \cdots & a_{n1}\\
+    {\color{teal}{a_{11}}} & {\color{teal}{a_{21}}} & {\color{teal}{\cdots}} & {\color{teal}{a_{n1}}}\\
     a_{12} & a_{22} & \cdots & a_{n2}\\
     \vdots & \vdots &       & \vdots\\
     a_{1K} & a_{2K} & \cdots & a_{nK}
 \end{pmatrix}.
-$$ 
-If $A$ is a matrix of dimension $(n\times K)$,
-then $A^{\top}$ is a matrix of dimension $(K \times n)$. 
-
+$$
+For instance, the ${\color{teal}{\text{first column}}}$ of $A$ becomes the ${\color{teal}{\text{first row}}}$ of $A^{\top}.$
+If $A$ is a matrix of dimension $(n\times K),$ then $A^{\top}$ is a matrix of dimension $(K \times n).$
 
 **Example:**
 $$
@@ -176,42 +265,88 @@ $$
 {A}^{\top}=\begin{pmatrix}
         1 & 4 & 7\\
         2 & 5 & 8
-\end{pmatrix}
-$$ 
-The definition implies that transposing twice produces
-the original matrix: 
+\end{pmatrix}.
+$$
+Transposing twice gives the original matrix:
 $$
 (A^{\top})^{\top} = A.
-$$ 
-The transpose of a (column) vector is a row vector: 
 $$
-a^{\top} = (a_1, \ldots, a_n)
+The transpose of a (column) vector is a row vector:
 $$
-
-A **symmetric matrix** is a square matrix $A$ with
-${A}^{\top}={A}$. An example of a symmetric matrix is
+a^{\top} = (a_1, \ldots, a_n).
 $$
-A = \begin{aligned}         \left(\begin{matrix}1 & 2 \\ 2 & 4 \end{matrix}\right)\end{aligned}.
+A scalar $a$ is a $(1\times 1)$ matrix. Thus, transposing does not change it:
+$$
+a^{\top}=a.
 $$
 
+**Symmetric Matrix:** A **symmetric matrix** is a square matrix $A$ with $A^{\top}=A.$ For instance,
+$$
+\begin{pmatrix}1 & 2 \\ 2 & 4 \end{pmatrix}
+$$
+is a symmetric matrix.
 
+**In R and Python:**
 
+::: {.panel-tabset}
 
+## R
+
+```{r}
+## The (3 x 2) matrix A from the example above
+A <- matrix(c(1, 4, 7, 2, 5, 8), nrow = 3, ncol = 2)
+
+## Transpose of A
+t(A)
+
+## Transposing twice gives A again
+t(t(A))
+
+## Transpose of a vector: a (1 x 4) row vector
+a <- c(6, 7, 10, 15)
+t(a)
+
+## Is the matrix from the symmetric matrix example symmetric?
+S <- matrix(c(1, 2, 2, 4), nrow = 2, ncol = 2)
+all(S == t(S))
+```
+
+## Python
+
+```python
+import numpy as np
+
+## The (3 x 2) matrix A from the example above
+A = np.array([[1, 2],
+              [4, 5],
+              [7, 8]])
+
+## Transpose of A
+print(A.T)
+
+## Transposing twice gives A again
+print(A.T.T)
+
+## Transpose of a vector: a.T does nothing, since numpy vectors
+## have no orientation. Instead, we reshape a into a (1 x 4) row vector.
+a = np.array([6, 7, 10, 15])
+print(a.reshape(1, -1))
+
+## Is the matrix from the symmetric matrix example symmetric?
+S = np.array([[1, 2],
+              [2, 4]])
+print(np.all(S == S.T))
+```
+:::
 
 ::: {.callout-note}
-## Example: Running Example (Part 1) -- The Data Matrix $X$ and Its Transpose $X^{\top}$
+## Example: Running Example (Part 1) -- Data, Vectors, and the Data Matrix
 
-Throughout this chapter, we use a small dataset as a **running example**. Step by step, we compute all the pieces of the OLS estimator
-$$
-\hat\beta=\left(X^{\top}X\right)^{-1}X^{\top}Y,
-$$
-which we study in detail in @sec-MLR.
-
-**The data:** A retail chain randomly selects $n=4$ of its stores, located in different cities. For each store $i=1,\dots,4$, the chain records the following data of the last month:
+**The data:** A retail chain randomly selects $n=4$ of its stores. For each store $i=1,\dots,4$, the chain records last month's
 
 ::: {.spaced-list}
-* the sales $Y_i$ (in 1000 Euro) and
-* the advertising expenses $X_{i2}$ (in 1000 Euro).
+* sales $Y_i$ (in 1000 Euro) and
+* advertising expenses $X_{i2}$ (in 1000 Euro).
 :::
 
 | Store $i$ | Sales $Y_i$ | Advertising $X_{i2}$ |
@@ -221,11 +356,38 @@ which we study in detail in @sec-MLR.
 | 3         | 10          | 3                    |
 | 4         | 15          | 4                    |
 
-**Vector and matrix notation:** We collect the outcomes in the $(4\times 1)$ vector $Y$ and the predictors in the $(4\times 2)$ **data matrix** $X$:
+**The model:** We explain sales by advertising expenses using the regression model
 $$
-\underset{(4\times 1)}{Y}=\begin{pmatrix}6\\7\\10\\15\end{pmatrix}
+Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i,\quad i=1,\dots,4,
+$$
+with
+
+::: {.spaced-list}
+* the intercept $\beta_1,$
+* the slope $\beta_2,$ and
+* the error term $\varepsilon_i.$
+:::
+
+More details follow in @sec-MLR.
+
+We collect the two coefficients $\beta_1$ and $\beta_2$ in the $(2\times 1)$ **coefficient vector** $\beta$ and the predictors $X_{i1}=1$ and $X_{i2}$ of store $i$ in the $(2\times 1)$ **predictor vector** $X_i$:
+$$
+\underset{(2\times 1)}{\beta}=\begin{pmatrix}\beta_1\\\beta_2\end{pmatrix}
+\qquad\text{and}\qquad
+\underset{(2\times 1)}{X_i}=\begin{pmatrix}1\\X_{i2}\end{pmatrix}.
+$$
+The first entry of $X_i$ is the constant $1,$ which belongs to the intercept $\beta_1.$ The second entry is the advertising expense $X_{i2},$ which belongs to the slope $\beta_2.$
+
+**Vector and matrix notation:** Stacking the data of all four stores gives the $(4\times 1)$ **outcome vector** $Y$ and the $(4\times 2)$ **data matrix** $X$:
+$$
+\underset{(4\times 1)}{Y}=\begin{pmatrix}Y_1\\Y_2\\Y_3\\Y_4\end{pmatrix}=\begin{pmatrix}6\\7\\10\\15\end{pmatrix}
 \qquad\text{and}\qquad
 \underset{(4\times 2)}{X}=\begin{pmatrix}
+X_1^{\top}\\
+X_2^{\top}\\
+X_3^{\top}\\
+X_4^{\top}
+\end{pmatrix}=\begin{pmatrix}
 1 & 1\\
 1 & 2\\
 1 & 3\\
@@ -234,101 +396,25 @@ $$
 $$
 
 ::: {.spaced-list}
-* Each **row** of $X$ contains the data of one store $i$.
-* Each **column** of $X$ belongs to one coefficient in the regression model
-$$
-Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i.
-$$
-The first column consists of $1$s and belongs to the intercept $\beta_1$. The second column contains the advertising expenses $X_{i2}$ and belongs to the slope $\beta_2$.
-* Thus, $X$ has $n=4$ rows (one per store) and $K=2$ columns (intercept and predictor).
+* Each **row** of $X$ contains the data of one store: the $i$-th row is $X_i^{\top}=(1,\;X_{i2}).$
+* Each **column** of $X$ belongs to one coefficient: the first column (all $1$s) belongs to the intercept $\beta_1,$ and the second column (the advertising expenses) belongs to the slope $\beta_2.$
+* Thus, $X$ has $n=4$ rows (one per store) and $K=2$ columns (one per coefficient).
 :::
 
-**Transpose:** Transposing $X$ turns its columns into rows. Thus, the transpose $X^{\top}$ is a $(2\times 4)$ matrix:
+**Transpose:** Transposing $X$ turns its rows into columns. Thus, the transpose $X^{\top}$ is the $(2\times 4)$ matrix
 $$
-\underset{(2\times 4)}{X^{\top}}=\begin{pmatrix}
+\underset{(2\times 4)}{X^{\top}}=\begin{pmatrix}X_1 & X_2 & X_3 & X_4\end{pmatrix}=\begin{pmatrix}
 1 & 1 & 1 & 1\\
 1 & 2 & 3 & 4
 \end{pmatrix}.
 $$
 :::
 
-### Matrices in R and Python
-
-::: {.panel-tabset}
-
-## R
-
-```{r}
-## A (3 x 2) matrix (R fills the matrix column by column)
-A <- matrix(c(1, 4, 7, 2, 5, 8), nrow = 3, ncol = 2)
-A
-
-## Transpose of A
-t(A)
-
-## The (3,2)-entry of A
-A[3, 2]
-
-## Number of rows and columns of A
-dim(A)
-
-## Another matrix B; is B symmetric?
-B <- matrix(c(1, 2, 2, 4), nrow = 2, ncol = 2)
-all(B == t(B))
-
-## Diagonal matrix with diagonal elements 1 and 4
-diag(c(1, 4))
-
-## (3 x 3) identity matrix
-diag(1, nrow = 3)
-
-## (2 x 5) matrix of zeros
-matrix(0, nrow = 2, ncol = 5)
-```
-
-## Python
-
-```python
-import numpy as np
-
-## A (3 x 2) matrix (numpy fills the matrix row by row)
-A = np.array([[1, 2],
-              [4, 5],
-              [7, 8]])
-print(A)
-
-## Transpose of A
-print(A.T)
-
-## The (3,2)-entry of A (Python starts counting at 0)
-print(A[2, 1])
-
-## Number of rows and columns of A
-print(A.shape)
-
-## Another matrix B; is B symmetric?
-B = np.array([[1, 2],
-              [2, 4]])
-print(np.all(B == B.T))
-
-## Diagonal matrix with diagonal elements 1 and 4
-print(np.diag([1, 4]))
-
-## (3 x 3) identity matrix
-print(np.eye(3))
-
-## (2 x 5) matrix of zeros
-print(np.zeros((2, 5)))
-```
-:::
-
-
 ## Sums and Products {#sec-MAsums}
 
 ### Matrix Summation
 
-Let $A$ and $B$ both be matrices of dimension
-$(n \times K)$. Their sum is defined componentwise:
+**Matrix Sum:** Let $A$ and $B$ both be matrices of dimension $(n \times K).$ Their **sum** is defined entry by entry:
 $$
 {A} + {B}
 =\begin{pmatrix}
@@ -337,15 +423,18 @@ a_{21}+ b_{21} & a_{22}+ b_{22} & \cdots & a_{2K}+ b_{2K} \\
 \vdots        & \vdots        &       & \vdots        \\
 a_{n1}+ b_{n1} & a_{n2}+ b_{n2} & \cdots & a_{nK}+ b_{nK}
 \end{pmatrix}.
-$$ 
-Only two matrices of the same dimensions can be added.
-
-
-Example:
 $$
-{A}=\begin{pmatrix}2&0\\1&5\\3&2\end{pmatrix}\,,\quad
-{B}=\begin{pmatrix}-1&1\\7&1\\-5&2\end{pmatrix}\,,\quad
-{A}+{B}=\begin{pmatrix}1&1\\8&6\\-2&4\end{pmatrix}\,.
+Only matrices of the same dimension can be added.
+
+**Example:** For
+$$
+A=\begin{pmatrix}2&0\\1&5\\3&2\end{pmatrix}
+\quad\text{and}\quad
+B=\begin{pmatrix}-1&1\\7&1\\-5&2\end{pmatrix},
+$$
+we get
+$$
+A+B=\begin{pmatrix}2+(-1)&0+1\\1+7&5+1\\3+(-5)&2+2\end{pmatrix}=\begin{pmatrix}1&1\\8&6\\-2&4\end{pmatrix}.
 $$
 
 ::: {.callout-tip appearance="minimal"}
@@ -358,47 +447,12 @@ $$
 \text{(i)}   & {A}+{B}       &=& {B}+{A}\,       & \text{(commutativity)}   \\
 \text{(ii)}  & ({A}+{B})+{C} &=& {A}+({B}+{C})\, & \text{(associativity)}   \\
 \text{(iii)} & A + 0         &=& A               & \text{(identity element)}\\
-\text{(iv)}  & (A + B)^{\top}      &=& A^{\top} + B^{\top}         & \text{(transposition)}          
+\text{(iv)}  & (A + B)^{\top}      &=& A^{\top} + B^{\top}         & \text{(transposition)}
 \end{array}
 $$
 :::
 
-### Scalar-Matrix Multiplication
-
-The product of an $(n \times K)$ matrix ${A}$ with a scalar
-$\lambda\in\mathbb{R}$ is defined componentwise:
-$$
-\lambda {A} =
-\begin{pmatrix}
-   \lambda a_{11}   & \lambda a_{12} & \cdots  & \lambda a_{1K} \\
-   \lambda a_{21}   & \lambda a_{22} & \cdots  & \lambda a_{2K} \\
-   \vdots           & \vdots &                & \vdots         \\
-   \lambda a_{n1}   & \lambda a_{n2} & \cdots  & \lambda a_{nK}
-\end{pmatrix}.
-$$ 
-
-**Example:**
-$$
-\lambda=2, \quad {A}=\begin{pmatrix}2&0\\1&5\\3&2\end{pmatrix},\quad
-\lambda{A}=\begin{pmatrix}4&0\\2&10\\6&4\end{pmatrix}.$$
-
-
-::: {.callout-tip appearance="minimal"}
-
-**Rules for scalar-matrix multiplication**
-
-For scalars $\lambda,\mu\in\mathbb{R}$ and matrices $A$, $B$ of the same dimension, the scalar-matrix multiplication satisfies the following rules:
-$$
-\begin{array}{@{}rr@{\ }c@{\ }l@{}r@{}}
-\text{(i)}    & \lambda({A}+{B}) &=& \lambda{A}+\lambda{B}\, & \text{(distributivity)} \\
-\text{(ii)}   & (\lambda+\mu){A} &=& \lambda{A}+\mu{A}\,     & \text{(distributivity)}
-\end{array}
-$$
-:::
-
-### Element-by-Element Operations in R and Python
-
-In `R` and in Python (`numpy`), the basic arithmetic operations `+`, `-`, `*`, and `/` work **element by element**. We use the matrices $A$ and $B$ from the matrix summation example above.
+**In R and Python:** For the matrices $A$ and $B$ from the example above, we get:
 
 ::: {.panel-tabset}
 
@@ -413,15 +467,6 @@ A + B
 
 ## Matrix subtraction
 A - B
-
-## Scalar-matrix product
-2 * A
-
-## Division of all entries by 2
-A / 2
-
-## Element-wise multiplication (this is NOT the matrix product!)
-A * B
 ```
 
 ## Python
@@ -441,112 +486,54 @@ print(A + B)
 
 ## Matrix subtraction
 print(A - B)
-
-## Scalar-matrix product
-print(2 * A)
-
-## Division of all entries by 2
-print(A / 2)
-
-## Element-wise multiplication (this is NOT the matrix product!)
-print(A * B)
 ```
 :::
 
-### Inner Product
+### Scalar-Matrix Multiplication
 
-The **inner product**, also known as **dot product**, of two vectors 
-${a},{b}\in\mathbb{R}^n$ yields a scalar; i.e. a value in $\mathbb{R},$
+**Scalar-Matrix Product:** The **product** of an $(n \times K)$ matrix $A$ with a scalar $\lambda\in\mathbb{R}$ is defined entry by entry:
 $$
-{a}^{\top}{b} = a_1 b_1+a_2b_2+\ldots+a_nb_n=\sum_{i=1}^n a_ib_i\in\mathbb{R}.
-$$
-
-**Example:** 
-$$
-{a}=\begin{pmatrix}1\\2\\3\end{pmatrix},\quad
-{b}=\begin{pmatrix}-2\\0\\2\end{pmatrix}
-$$
-Inner product: 
-$$
-{a}^{\top}{b}=1\cdot(-2)+2\cdot0+3\cdot2=4.
+\lambda {A} =
+\begin{pmatrix}
+   \lambda a_{11}   & \lambda a_{12} & \cdots  & \lambda a_{1K} \\
+   \lambda a_{21}   & \lambda a_{22} & \cdots  & \lambda a_{2K} \\
+   \vdots           & \vdots &                & \vdots         \\
+   \lambda a_{n1}   & \lambda a_{n2} & \cdots  & \lambda a_{nK}
+\end{pmatrix}.
 $$
 
-The inner product is commutative: 
+**Example:** For $\lambda=2$ and the matrix $A$ from the matrix summation example, we get
 $$
-\begin{aligned}
-  a^{\top} b = b^{\top} a.
-\end{aligned} 
-$$
-Two vectors $a$ and $b$ are called
-**orthogonal** if 
-$$
-a^{\top} b = 0.
-$$ 
-
-<!-- 
-The vectors $a$ and $b$ are called **orthonormal** if, in
-addition to $a^{\top}b=0,$ we have
-$$
-a^{\top} a = 1\quad\text{and}\quad b^{\top} b=1.
-$$ 
--->
-
-### Outer Product
-
-The outer product (also known as dyadic product) of two vectors
-${x} \in \mathbb R^n$ and ${y}\in\mathbb{R}^K$ yields an $(n\times K)$ matrix,
-$$
-{x}{y}^{\top} = 
-\left(\begin{matrix}
-x_1 y_1 & x_1 y_2  &\ldots & x_1 y_K \\ 
-x_2 y_1 & x_2 y_2 & \ldots & x_2 y_K \\ 
-\vdots   & \vdots &      & \vdots    \\
-x_n y_1 & x_n y_2 & \ldots & x_n y_K
-\end{matrix}\right)\in  \mathbb{R}^{n \times K}.
-$$ 
-
-
-**Example:**
-$$
-{x}=\begin{pmatrix}1\\2\end{pmatrix}\quad\text{and}\quad
-{y}=\begin{pmatrix}-2\\0\\2\end{pmatrix}
-$$
-Outer product:
-$$
-{x}{y}^{\top}=\left(\begin{matrix}
--2 & 0 & 2 \\
--4 & 0 & 4
-\end{matrix}\right)
+\lambda A=2\begin{pmatrix}2&0\\1&5\\3&2\end{pmatrix}=\begin{pmatrix}2\cdot 2&2\cdot 0\\2\cdot 1&2\cdot 5\\2\cdot 3&2\cdot 2\end{pmatrix}=\begin{pmatrix}4&0\\2&10\\6&4\end{pmatrix}.
 $$
 
+::: {.callout-tip appearance="minimal"}
 
-### Vector Multiplication in R and Python
+**Rules for scalar-matrix multiplication**
 
-Since `*` is already reserved for element-wise multiplication, we need special operators for vector multiplication:
-
-::: {.spaced-list}
-* In `R`, we use the operator `%*%`.
-* In Python (`numpy`), we use the operator `@` for the inner product and the function `np.outer()` for the outer product.
+For scalars $\lambda,\mu\in\mathbb{R}$ and matrices $A$, $B$ of the same dimension, the scalar-matrix multiplication satisfies the following rules:
+$$
+\begin{array}{@{}rr@{\ }c@{\ }l@{}r@{}}
+\text{(i)}    & \lambda({A}+{B}) &=& \lambda{A}+\lambda{B}\, & \text{(distributivity)} \\
+\text{(ii)}   & (\lambda+\mu){A} &=& \lambda{A}+\mu{A}\,     & \text{(distributivity)}
+\end{array}
+$$
 :::
+
+**In R and Python:** For $\lambda=2$ and the matrix $A$ from the example above, we get:
 
 ::: {.panel-tabset}
 
 ## R
 
 ```{r}
-## y is treated as a column vector
-y <- c(2, 7, 4, 1)
+A <- matrix(c(2, 1, 3, 0, 5, 2), ncol = 2)
 
-## Inner product of y with itself
-t(y) %*% y
+## Scalar-matrix product
+2 * A
 
-## Outer product of y with itself
-y %*% t(y)
-
-## Outer product x y^T from the example above
-x <- c(1, 2)
-z <- c(-2, 0, 2)
-x %*% t(z)
+## Division of all entries by 2, i.e., (1/2) A
+A / 2
 ```
 
 ## Python
@@ -554,32 +541,187 @@ x %*% t(z)
 ```python
 import numpy as np
 
-## numpy vectors have no orientation (neither column nor row)
-y = np.array([2, 7, 4, 1])
+A = np.array([[2, 0],
+              [1, 5],
+              [3, 2]])
 
-## Inner product of y with itself
-print(y @ y)
+## Scalar-matrix product
+print(2 * A)
 
-## Outer product of y with itself
-print(np.outer(y, y))
+## Division of all entries by 2, i.e., (1/2) A
+print(A / 2)
+```
+:::
 
-## Outer product x y^T from the example above
+::: {.callout-caution}
+## Caution: `*` is not the matrix product
+
+In `R` and Python, the operators `+`, `-`, `*`, and `/` work **element by element**. For two matrices `A` and `B` of the same dimension, `A * B` multiplies the matrices entry by entry. This is **not** the matrix product $AB$, which we introduce in the Matrix-Matrix Multiplication subsection below.
+:::
+
+### Inner Product
+
+**Inner Product:** The **inner product**, also known as **dot product**, of two vectors $a,b\in\mathbb{R}^n$ of the same length $n$ is the scalar
+$$
+{a}^{\top}{b} = a_1 b_1+a_2b_2+\ldots+a_nb_n=\sum_{i=1}^n a_ib_i\in\mathbb{R}.
+$$
+
+**Example:** For
+$$
+a=\begin{pmatrix}1\\2\\3\end{pmatrix}
+\quad\text{and}\quad
+b=\begin{pmatrix}-2\\0\\2\end{pmatrix},
+$$
+we get
+$$
+\begin{aligned}
+{a}^{\top}{b}
+&=\begin{pmatrix}1 & 2 & 3\end{pmatrix}\begin{pmatrix}-2\\0\\2\end{pmatrix}\\[2ex]
+&=1\cdot(-2)+2\cdot0+3\cdot2\\[2ex]
+&=-2+0+6=4.
+\end{aligned}
+$$
+
+That is, we multiply the entries of $a$ and $b$ pairwise and add up the products. The order of the two vectors does not matter, i.e.,
+$$
+a^{\top} b = b^{\top} a.
+$$
+
+**Orthogonal:** Two vectors $a$ and $b$ are called **orthogonal** if
+$$
+a^{\top} b = 0.
+$$
+
+<!--
+The vectors $a$ and $b$ are called **orthonormal** if, in
+addition to $a^{\top}b=0,$ we have
+$$
+a^{\top} a = 1\quad\text{and}\quad b^{\top} b=1.
+$$
+-->
+
+**In R and Python:** Since `*` works element by element, we need a special operator for the inner product: `%*%` in `R` and `@` in Python. For the vectors $a$ and $b$ from the example above, we get:
+
+::: {.panel-tabset}
+
+## R
+
+```{r}
+a <- c(1, 2, 3)
+b <- c(-2, 0, 2)
+
+## Inner product a^T b
+t(a) %*% b
+```
+
+## Python
+
+```python
+import numpy as np
+
+a = np.array([1, 2, 3])
+b = np.array([-2, 0, 2])
+
+## Inner product a^T b
+print(a @ b)
+```
+:::
+
+::: {.callout-note}
+## Example: Running Example (Part 2) -- The Model for One Store
+
+We continue with the data of the four stores from Part 1. With the inner product, we can write the model for store $i$ compactly in terms of the predictor vector $X_i$ and the coefficient vector $\beta$:
+$$
+\begin{aligned}
+Y_i
+&=\beta_1+\beta_2X_{i2}+\varepsilon_i\\[2ex]
+&=1\cdot\beta_1+X_{i2}\cdot\beta_2+\varepsilon_i\\[2ex]
+&=\underset{(1\times 2)}{(1,\;X_{i2})}\underset{(2\times 1)}{\begin{pmatrix}\beta_1\\\beta_2\end{pmatrix}}+\varepsilon_i\\[2ex]
+&=X_i^{\top}\beta+\varepsilon_i.
+\end{aligned}
+$$
+In the third line, the row vector $X_i^{\top}$ is multiplied with the column vector $\beta$: we multiply the entries pairwise and add up the products. That is, $X_i^{\top}\beta$ is the inner product of $X_i$ and $\beta.$
+
+For instance, for store $i=1$ with $X_1=(1,1)^{\top},$ the model reads
+$$
+Y_1=X_1^{\top}\beta+\varepsilon_1=1\cdot\beta_1+1\cdot\beta_2+\varepsilon_1=\beta_1+\beta_2+\varepsilon_1.
+$$
+:::
+
+### Outer Product
+
+**Outer Product:** The **outer product**, also known as **dyadic product**, of two vectors $x \in \mathbb R^n$ and $y\in\mathbb{R}^K$ is the $(n\times K)$ matrix
+$$
+\underset{(n\times K)}{x y^{\top}} =
+\begin{pmatrix}
+x_1 y_1 & x_1 y_2 & \cdots & x_1 y_K \\
+x_2 y_1 & x_2 y_2 & \cdots & x_2 y_K \\
+\vdots  & \vdots  &        & \vdots  \\
+x_n y_1 & x_n y_2 & \cdots & x_n y_K
+\end{pmatrix}.
+$$
+
+**Example:** For
+$$
+x=\begin{pmatrix}1\\2\end{pmatrix}
+\quad\text{and}\quad
+y=\begin{pmatrix}-2\\0\\2\end{pmatrix},
+$$
+we get
+$$
+\begin{aligned}
+{x}{y}^{\top}
+&=\begin{pmatrix}1\\2\end{pmatrix}\begin{pmatrix}-2 & 0 & 2\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+1\cdot(-2) & 1\cdot 0 & 1\cdot 2 \\
+2\cdot(-2) & 2\cdot 0 & 2\cdot 2
+\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+-2 & 0 & 2 \\
+-4 & 0 & 4
+\end{pmatrix}.
+\end{aligned}
+$$
+
+**In R and Python:** In `R`, we again use the operator `%*%`. In Python, we use the function `np.outer()`, since `numpy` vectors have no orientation. For the vectors $x$ and $y$ from the example above, we get:
+
+::: {.panel-tabset}
+
+## R
+
+```{r}
+x <- c(1, 2)
+y <- c(-2, 0, 2)
+
+## Outer product x y^T
+x %*% t(y)
+```
+
+## Python
+
+```python
+import numpy as np
+
 x = np.array([1, 2])
-z = np.array([-2, 0, 2])
-print(np.outer(x, z))
+y = np.array([-2, 0, 2])
+
+## Outer product x y^T
+print(np.outer(x, y))
 ```
 :::
 
 ### Matrix-Matrix Multiplication
 
-The **matrix product** of 
+**Matrix Product:** The **matrix product** of
 
-* an $(n \times K)$ matrix ${A}$ and 
-* a $(K \times m)$ matrix ${B}$ 
+::: {.spaced-list}
+* an $(n \times K)$ matrix $A$ and
+* a $(K \times m)$ matrix $B$
+:::
 
 is the $(n\times m)$ matrix $C = AB$:
 \begin{align*}
-AB &= 
+AB &=
 \underset{(n\times K)}{\begin{pmatrix}
 a_{11} & \cdots & a_{1K}\\
 \vdots &        & \vdots\\
@@ -599,62 +741,147 @@ c_{11} & \cdots & c_{1j} & \cdots & c_{1m}\\
 c_{i1} & \cdots & {\color{teal}{c_{ij}}} & \cdots & c_{im}\\
 \vdots &        & \vdots &        & \vdots\\
 c_{n1} & \cdots & c_{nj} & \cdots & c_{nm}
-\end{pmatrix}} = C
+\end{pmatrix}} = C.
 \end{align*}
 
-The element ${\color{teal}{c_{ij}}}$ in row $i$ and column $j$ of $C$ combines the ${\color{teal}{i\text{-th row}}}$ of $A$ with the ${\color{teal}{j\text{-th column}}}$ of $B$: multiply their entries pairwise and add everything up,
+The entry ${\color{teal}{c_{ij}}}$ in row $i$ and column $j$ of $C$ combines the ${\color{teal}{i\text{-th row}}}$ of $A$ with the ${\color{teal}{j\text{-th column}}}$ of $B$: we multiply their entries pairwise and add up the products,
 $$
 {\color{teal}{c_{ij}}} = a_{i1}b_{1j}+a_{i2}b_{2j}+\ldots+a_{iK}b_{Kj}=\sum_{l=1}^K a_{il}b_{lj} = a_i^{\top} b_j,
 $$
-where $a_i$ is the $i$-th **row** of $A$ written as a column vector
+where
 $$
-a_i = 
+a_i =
 \begin{pmatrix}
 a_{i1}\\\vdots\\ a_{iK}
 \end{pmatrix}
-$$
-and 
-$$
-b_j = 
+\quad\text{and}\quad
+b_j =
 \begin{pmatrix}
 b_{1j}\\\vdots\\ b_{Kj}
 \end{pmatrix}
 $$
-is the $j$-th **column** of $B$.
+are the $i$-th **row** of $A$ (written as a column vector) and the $j$-th **column** of $B.$ That is, $c_{ij}$ is the inner product of $a_i$ and $b_j.$
 
-The matrix product is only defined if the number of columns of the
-first matrix equals the number of rows of the second matrix. Therefore, we say that the $(n \times K)$ matrix $A$ and the $(K \times m)$
-matrix $B$ are **conformable for matrix multiplication**.
+**Conformable:** Two matrices $A$ and $B$ are called **conformable** (for matrix multiplication) if the number of columns of $A$ equals the number of rows of $B.$ The matrix product $AB$ is only defined for conformable matrices:
+$$
+\underset{(n\times {\color{teal}{K}})}{A}\;\underset{({\color{teal}{K}}\times m)}{B}=\underset{(n\times m)}{AB}.
+$$
+The two inner dimensions (here $K$) must coincide. The two outer dimensions ($n$ and $m$) give the dimension of $AB.$
 
-
-
-**Example:** Let 
-$$\begin{aligned}
-    {A}=\begin{pmatrix}
+**Example:** Let
+$$
+A=\begin{pmatrix}
     1 & 0\\
     0 & 1\\
     2 & 1
-\end{pmatrix}, \quad 
-{B}=\begin{pmatrix}
+\end{pmatrix}
+\quad\text{and}\quad
+B=\begin{pmatrix}
     -1 & 2\\
     -3 & 0
-\end{pmatrix}.\end{aligned}
-$$ 
-Their matrix product is 
+\end{pmatrix}.
+$$
+Since $A$ is $(3\times 2)$ and $B$ is $(2\times 2)$, the two matrices are conformable, and $AB$ is a $(3\times 2)$ matrix. The $(i,j)$-th entry of $AB$ is the inner product of the $i$-th row of $A$ with the $j$-th column of $B$:
 $$
 \begin{aligned}
-{A} {B} &= \begin{pmatrix}
+\underset{(3\times 2)}{AB}
+&=\begin{pmatrix}
     1 & 0\\
     0 & 1\\
     2 & 1
-\end{pmatrix} \begin{pmatrix}
+\end{pmatrix}
+\begin{pmatrix}
     -1 & 2\\
     -3 & 0
-\end{pmatrix} \\ &= \left(\begin{matrix}1 \cdot (-1) + 0 \cdot (-3) & 1 \cdot 2 + 0 \cdot 0 \\ 0 \cdot (-1) + 1 \cdot (-3) & 0 \cdot 2 + 1 \cdot 0 \\ 2 \cdot (-1) + 1 \cdot (-3) & 2 \cdot 2 + 1 \cdot 0 \end{matrix}\right)
-= \left(\begin{matrix}-1 & 2 \\ -3 & 0 \\ -5 & 4 \end{matrix}\right).\end{aligned}
+\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+1 \cdot (-1) + 0 \cdot (-3) & 1 \cdot 2 + 0 \cdot 0 \\
+0 \cdot (-1) + 1 \cdot (-3) & 0 \cdot 2 + 1 \cdot 0 \\
+2 \cdot (-1) + 1 \cdot (-3) & 2 \cdot 2 + 1 \cdot 0
+\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+-1 & 2 \\
+-3 & 0 \\
+-5 & 4
+\end{pmatrix}.
+\end{aligned}
 $$
 
-For matrix-matrix multiplications, we use the operator `%*%` in `R` and the operator `@` in Python:
+Matrix multiplication is **not commutative**. In general,
+$$
+A B \neq B A.
+$$
+That is, the order of the matrices matters.
+
+**Example:** For
+$$
+A=\begin{pmatrix} 1 & 2\\ 3 & 4\end{pmatrix}
+\quad\text{and}\quad
+B=\begin{pmatrix} 1 & 1\\ 1 & 2\end{pmatrix},
+$$
+we get
+$$
+\begin{aligned}
+{A}{B}
+&=\begin{pmatrix} 1 & 2\\ 3 & 4\end{pmatrix}
+  \begin{pmatrix} 1 & 1\\ 1 & 2\end{pmatrix}\\[2ex]
+&=\begin{pmatrix} 1\cdot 1+2\cdot 1 & 1\cdot 1+2\cdot 2\\ 3\cdot 1+4\cdot 1 & 3\cdot 1+4\cdot 2\end{pmatrix}\\[2ex]
+&=\begin{pmatrix} 3 & 5\\ 7 & 11\end{pmatrix},
+\end{aligned}
+$$
+but
+$$
+\begin{aligned}
+{B}{A}
+&=\begin{pmatrix} 1 & 1\\ 1 & 2\end{pmatrix}
+  \begin{pmatrix} 1 & 2\\ 3 & 4\end{pmatrix}\\[2ex]
+&=\begin{pmatrix} 1\cdot 1+1\cdot 3 & 1\cdot 2+1\cdot 4\\ 1\cdot 1+2\cdot 3 & 1\cdot 2+2\cdot 4\end{pmatrix}\\[2ex]
+&=\begin{pmatrix} 4 & 6\\ 7 & 10\end{pmatrix}.
+\end{aligned}
+$$
+Thus, $AB\neq BA.$
+
+Moreover, unlike for numbers, the matrix product can be the zero matrix, even if neither of the two matrices contains a zero entry:
+$$
+\begin{aligned}
+{A}{B}
+&=\begin{pmatrix} 1 & 2\\ 2 & 4\end{pmatrix}
+  \begin{pmatrix} 2 & -4\\ -1 & 2\end{pmatrix}\\[2ex]
+&=\begin{pmatrix} 1\cdot 2+2\cdot(-1) & 1\cdot(-4)+2\cdot 2\\ 2\cdot 2+4\cdot(-1) & 2\cdot(-4)+4\cdot 2\end{pmatrix}\\[2ex]
+&=\begin{pmatrix} 0 & 0\\ 0 & 0\end{pmatrix}={0}.
+\end{aligned}
+$$
+
+::: {.callout-tip appearance="minimal"}
+
+**Rules for matrix multiplication**
+
+The following rules apply, provided that the matrices are conformable (i.e., their dimensions fit), and $\lambda\in\mathbb{R}$ is a scalar:
+$$
+\begin{array}{rrcl@{}r@{}}
+\text{(i)}   & {A}({B}{C})       & = & ({A}{B}){C}\,    &\text{(associativity)} \\
+\text{(ii)}  &   {A}({B}+{D})    & = & {A}{B}+{A}{D}\,  & \text{(distributivity)} \\
+\text{(iii)} &   ({B}+{D}){C}    & = & {B}{C}+{D}{C}\,  & \text{(distributivity)} \\
+\text{(iv)}  &   {A}(\lambda {B})& = & \lambda({A}{B})\,& \text{(scalars can be moved)}\\
+\text{(v)}   & {A}{I}_{K}        & = & {A}\,            & \text{(identity element)}\\
+\text{(vi)}  & {I}_{n}{A}        & = & {A}\,            &
+\text{(identity element)}     \\
+\text{(vii)} &   ({A}{B})^{\top}  & = & {B}^{\top}{A}^{\top}\,         & \text{(product transposition)} \\
+\text{(viii)}&   ({A}{B} C)^{\top}  & = & C^{\top} {B}^{\top}{A}^{\top}\,  & \text{(product transposition)}
+\end{array}
+$$
+
+**Careful:** Since $AB\neq BA$ in general, we must keep the order of the matrices when we expand products. For instance,
+$$
+\begin{aligned}
+(A+B)(A+B)
+&=AA+AB+BA+BB,
+\end{aligned}
+$$
+which is in general **not** equal to $AA+2AB+BB.$ Moreover, transposing a product reverses the order of the factors (rules (vii) and (viii)).
+:::
+
+**In R and Python:** For the matrix product, we use the operator `%*%` in `R` and the operator `@` in Python. For the matrices $A$ and $B$ from the first example above, we get:
 
 ::: {.panel-tabset}
 
@@ -684,59 +911,64 @@ print(A @ B)
 ```
 :::
 
-Matrix multiplication is **not commutative**. In general, we have
-$$
-A B \neq B A.
-$$
+::: {.callout-note}
+## Example: Running Example (Part 3) -- The Model for All Stores
 
-**Example:** 
-$$
-\begin{aligned}
-    {A}{B} = \begin{pmatrix} 1 & 2\\ 3 & 4\end{pmatrix}
-    \begin{pmatrix} 1 & 1\\ 1 & 2\end{pmatrix}
-    &=
-    \begin{pmatrix} 3 & 5\\ 7 & 11\end{pmatrix}\,,\\
-    {B}{A} = \begin{pmatrix} 1 & 1\\ 1 & 2\end{pmatrix}
-    \begin{pmatrix} 1 & 2\\ 3 & 4\end{pmatrix}
-    &=
-    \begin{pmatrix} 4 & 6\\ 7 & 10\end{pmatrix}\,.\end{aligned}
-$$ 
+We continue with Parts 1 and 2.
 
-Even if neither of the two matrices contains zeros, the matrix product can
-give the zero matrix:
+**The model in matrix form:** Since $X$ is $(4\times 2)$ and $\beta$ is $(2\times 1)$, the product $X\beta$ is a $(4\times 1)$ vector. Its $i$-th entry multiplies the $i$-th row of $X$, i.e., $X_i^{\top}=(1,\;X_{i2}),$ with $\beta$:
+\begin{align*}
+\underset{(4\times 1)}{X\beta}
+&=\begin{pmatrix}
+1 & 1\\
+1 & 2\\
+1 & 3\\
+1 & 4
+\end{pmatrix}
+\begin{pmatrix}\beta_1\\\beta_2\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+\beta_1+1\cdot\beta_2\\
+\beta_1+2\cdot\beta_2\\
+\beta_1+3\cdot\beta_2\\
+\beta_1+4\cdot\beta_2
+\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+X_1^{\top}\beta\\
+X_2^{\top}\beta\\
+X_3^{\top}\beta\\
+X_4^{\top}\beta
+\end{pmatrix}.
+\end{align*}
+We collect the four error terms in the $(4\times 1)$ **error vector** $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4)^{\top}.$ Stacking the four model equations $Y_i=X_i^{\top}\beta+\varepsilon_i$ from Part 2 then gives
+\begin{align*}
+\underset{(4\times 1)}{Y}
+=\begin{pmatrix}Y_1\\Y_2\\Y_3\\Y_4\end{pmatrix}
+&=\begin{pmatrix}
+X_1^{\top}\beta+\varepsilon_1\\
+X_2^{\top}\beta+\varepsilon_2\\
+X_3^{\top}\beta+\varepsilon_3\\
+X_4^{\top}\beta+\varepsilon_4
+\end{pmatrix}\\[2ex]
+&=\begin{pmatrix}
+X_1^{\top}\beta\\
+X_2^{\top}\beta\\
+X_3^{\top}\beta\\
+X_4^{\top}\beta
+\end{pmatrix}
++\begin{pmatrix}\varepsilon_1\\\varepsilon_2\\\varepsilon_3\\\varepsilon_4\end{pmatrix}\\[2ex]
+&=\underset{(4\times 2)}{X}\,\underset{(2\times 1)}{\beta}+\underset{(4\times 1)}{\varepsilon}.
+\end{align*}
+Thus, the single matrix equation
 $$
-{A}{B} = \begin{pmatrix} 1 & 2\\ 2 & 4\end{pmatrix}
-    \begin{pmatrix} 2 & -4\\ -1 & 2\end{pmatrix}
-    =
-    \begin{pmatrix} 0 & 0\\ 0 & 0\end{pmatrix}={0}.
+Y=X\beta+\varepsilon
 $$
-
-
-::: {.callout-tip appearance="minimal"}
-
-**Rules for matrix multiplication**
-
-The following rules of calculation apply provided the matrices are
-conformable (have dimensions that fit to each other): 
-$$
-\begin{array}{rrcl@{}r@{}}
-\text{(i)}   & {A}({B}{C})       & = & ({A}{B}){C}\,    &\text{(associativity)} \\
-\text{(ii)}  &   {A}({B}+{D})    & = & {A}{B}+{A}{D}\,  & \text{(distributivity)} \\
-\text{(iii)} &   ({B}+{D}){C}    & = & {B}{C}+{D}{C}\,  & \text{(distributivity)} \\
-\text{(iv)}  &   {A}(\lambda {B})& = & \lambda({A}{B})\,& \text{(scalar ($\lambda\in\mathbb{R}$) commutativity)}\\
-\text{(v)}   & {A}{I}_{K}        & = & {A}\,            & \text{(identity element)}\\
-\text{(vi)}  & {I}_{n}{A}        & = & {A}\,            &
-\text{(identity element)}     \\
-\text{(vii)} &   ({A}{B})^{\top}  & = & {B}^{\top}{A}^{\top}\,         & \text{(product transposition)} \\
-\text{(viii)}&   ({A}{B} C)^{\top}  & = & C^{\top} {B}^{\top}{A}^{\top}\,  & \text{(product transposition)}
-\end{array}
-$$
+contains all four model equations at once. This is the form of the multiple linear regression model in @sec-MLR.
 :::
 
 ::: {.callout-note}
-## Example: Running Example (Part 2) -- The Products $X^{\top}X$ and $X^{\top}Y$
+## Example: Running Example (Part 4) -- The Products $X^{\top}X$ and $X^{\top}Y$
 
-We continue with the data of the four stores from Part 1.
+We continue with the data matrix $X$ and the outcome vector $Y$ from Part 1. The OLS estimator $\hat\beta=\left(X^{\top}X\right)^{-1}X^{\top}Y$ needs the two products $X^{\top}X$ and $X^{\top}Y.$
 
 **The product $X^{\top}X$:** Since $X^{\top}$ is $(2\times 4)$ and $X$ is $(4\times 2)$, the two matrices are conformable, and $X^{\top}X$ is a $(2\times 2)$ matrix. Each entry multiplies a row of $X^{\top}$ (i.e., a column of $X$) with a column of $X$ and sums up over the four stores:
 \begin{align*}
@@ -752,8 +984,8 @@ We continue with the data of the four stores from Part 1.
 1 & 4
 \end{pmatrix}\\[2ex]
 &=\begin{pmatrix}
-1+1+1+1 & 1+2+3+4\\
-1+2+3+4 & 1+4+9+16
+1\cdot 1+1\cdot 1+1\cdot 1+1\cdot 1 & 1\cdot 1+1\cdot 2+1\cdot 3+1\cdot 4\\
+1\cdot 1+2\cdot 1+3\cdot 1+4\cdot 1 & 1\cdot 1+2\cdot 2+3\cdot 3+4\cdot 4
 \end{pmatrix}\\[2ex]
 &=\begin{pmatrix}
 4  & 10\\
@@ -774,8 +1006,8 @@ $$
 \end{pmatrix}
 \begin{pmatrix}6\\7\\10\\15\end{pmatrix}\\[2ex]
 &=\begin{pmatrix}
-6+7+10+15\\
-6+14+30+60
+1\cdot 6+1\cdot 7+1\cdot 10+1\cdot 15\\
+1\cdot 6+2\cdot 7+3\cdot 10+4\cdot 15
 \end{pmatrix}\\[2ex]
 &=\begin{pmatrix}38\\110\end{pmatrix}.
 \end{align*}
@@ -785,7 +1017,7 @@ $$
 
 ### Linear Combination
 
-Let $x_1, \ldots, x_K$ be $K$ column vectors, each of dimension $n$:
+**Linear Combination:** Let $x_1, \ldots, x_K$ be $K$ column vectors, each of dimension $n$:
 $$
 x_1=\begin{pmatrix}x_{11}\\x_{21}\\\vdots\\x_{n1}\end{pmatrix},\quad
 x_2=\begin{pmatrix}x_{12}\\x_{22}\\\vdots\\x_{n2}\end{pmatrix},\quad
@@ -821,7 +1053,7 @@ $$
 \lambda_1 x_1 + \lambda_2 x_2 + \ldots + \lambda_K x_K = \underset{(n\times K)}{X}\;\underset{(K\times 1)}{\lambda}.
 $$
 
-<!-- 
+<!--
 **Example:**
 $$
 x_1=\begin{pmatrix}1\\0\\2\end{pmatrix},\quad
@@ -833,34 +1065,35 @@ $$
 =\underbrace{\begin{pmatrix}1&3\\0&1\\2&1\end{pmatrix}}_{X}\begin{pmatrix}2\\-1\end{pmatrix}
 =\begin{pmatrix}2-3\\0-1\\4-1\end{pmatrix}
 =\begin{pmatrix}-1\\-1\\3\end{pmatrix}.
-$$ 
+$$
 -->
 
-
-**Linearly Dependent:** The vectors $x_1, \ldots, x_K$ are called **linearly dependent** if at least one of them can be written as a linear combination of the others. That is, if there exists a nonzero vector $\lambda\neq 0$ such that 
+**Linearly Dependent:** The vectors $x_1, \ldots, x_K$ are called **linearly dependent** if at least one of them can be written as a linear combination of the others, i.e., if there exists a vector $\lambda\neq 0$ such that
 $$
 X \lambda = \lambda_1 x_1 + \ldots + \lambda_K x_K = 0.
-$$ 
+$$
 
-**Linearly Independent:** The vectors $x_1, \ldots, x_K$ are called **linearly independent** if 
+**Linearly Independent:** The vectors $x_1, \ldots, x_K$ are called **linearly independent** if
 $$
 X \lambda = \lambda_1 x_1 + \ldots + \lambda_K x_K \neq 0
-$$ 
-for all nonzero vectors $\lambda$.
+\quad\text{for all vectors}\quad \lambda\neq 0.
+$$
+That is, $\lambda=0$ is the only solution of $X\lambda=0.$
 
 ::: {.callout-tip appearance="minimal"}
 
-**Checking for linear (in-)dependency**
+**Checking for linear (in)dependence**
 
-To check whether the vectors are linearly independent, we can solve the system of equations 
+To check whether the vectors $x_1,\ldots,x_K$ are linearly independent, we solve the system of equations
 $$
 X \lambda = 0
 $$
-using, for instance, [Gaussian elimination](https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/11%3A_Systems_of_Equations_and_Inequalities/11.06%3A_Solving_Systems_with_Gaussian_Elimination). 
+using, for instance, [Gaussian elimination](https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/11%3A_Systems_of_Equations_and_Inequalities/11.06%3A_Solving_Systems_with_Gaussian_Elimination).
 
-* If $\lambda = 0$ is the only solution, then the columns of $X$ are linearly
-independent. 
-* If there is at least one solution $\lambda$ with $\lambda \neq 0$, then the columns of $X$ are linearly dependent.
+::: {.spaced-list}
+* If $\lambda = 0$ is the only solution, then the columns of $X$ are linearly independent.
+* If there is at least one solution $\lambda \neq 0,$ then the columns of $X$ are linearly dependent.
+:::
 :::
 
 ::: {.callout-note}
@@ -881,11 +1114,13 @@ x_1 & x_2 & x_3
 $$
 where
 
-* $x_1$: column of 1s (intercept),
-* $x_2$: advertising in 1000 Euro,
-* $x_3$: advertising in 1000 US-Dollar.
+::: {.spaced-list}
+* $x_1$ is the column of $1$s (intercept),
+* $x_2$ contains the advertising expenses in 1000 Euro, and
+* $x_3$ contains the advertising expenses in 1000 US-Dollar.
+:::
 
-The US-Dollar column is just the Euro column multiplied by $1.1$; i.e., $x_3 = 1.1\,x_2$. Thus, $x_3$ is a linear combination of the other columns:
+The US-Dollar column is just the Euro column multiplied by $1.1,$ i.e., $x_3 = 1.1\,x_2.$ Thus, $x_3$ is a linear combination of the other columns:
 $$
 \begin{aligned}
 &\qquad\qquad x_3 = 0\, x_1 + 1.1\, x_2\\[2ex]
@@ -902,38 +1137,27 @@ $$
 =\begin{pmatrix}0\\0\\0\\0\end{pmatrix}.
 \end{aligned}
 $$
-So, there is a nonzero $\lambda$ with $X\lambda=0$; i.e., the columns of $X$ are **linearly dependent**.
+So, there is a vector $\lambda\neq 0$ with $X\lambda=0,$ i.e., the columns of $X$ are **linearly dependent**.
 
 **In words:** The US-Dollar column contains no new information. It only repeats the Euro column in a different currency.
 :::
 
-
-
-
-
-
 ### Column Rank
 
-The **rank** of an $(n \times K)$ matrix
-$A = \begin{pmatrix} a_1 & \ldots & a_K \end{pmatrix}$,
-written as 
+**Rank:** The **rank** of an $(n \times K)$ matrix $A = \begin{pmatrix} a_1 & \ldots & a_K \end{pmatrix},$ written as
 $$
 \mathop{\mathrm{rank}}(A),
-$$ 
-is the number of linearly independent columns $a_i$. 
+$$
+is the number of linearly independent columns $a_1,\ldots,a_K$ of $A.$
 
-
-We say that an $(n \times K)$ matrix $A$ has **full column rank** if
+**Full Column Rank:** We say that an $(n \times K)$ matrix $A$ has **full column rank** if
 $$
 \mathop{\mathrm{rank}}(A) = K.
 $$
-
-
-The identity matrix $I_K,$ for instance, has full column rank; i.e.,
+For instance, the identity matrix $I_K$ has full column rank, i.e.,
 $$
 \mathop{\mathrm{rank}}(I_K) = K.
-$$ 
-
+$$
 
 ::: {.callout-note}
 
@@ -953,7 +1177,7 @@ x_1 & x_2 & x_3
 $$
 has $K=3$ columns. However, only two of them are linearly independent, since $x_3 = 1.1\,x_2$ is a linear combination of the others (see the example above). Thus,
 $$
-\mathop{\mathrm{rank}}(X)=2<3=K;
+\mathop{\mathrm{rank}}(X)=2<3=K,
 $$
 i.e., $X$ does **not** have full column rank.
 
@@ -969,9 +1193,9 @@ x_1 & x_2
 1 & 4
 \end{pmatrix}
 $$
-of our running example. Its two columns are linearly independent, since $x_2$ is not a multiple of the column of 1s, $x_1$ (see Part 3 of the running example below). Thus,
+of our running example. Its two columns are linearly independent, since $x_2$ is not a multiple of the column of $1$s, $x_1$ (see Part 5 of the running example below). Thus,
 $$
-\mathop{\mathrm{rank}}(X)=2=K;
+\mathop{\mathrm{rank}}(X)=2=K,
 $$
 i.e., $X$ **has** full column rank.
 
@@ -979,7 +1203,9 @@ i.e., $X$ **has** full column rank.
 :::
 
 ::: {.callout-tip appearance="minimal"}
-Some useful properties are
+**Rank properties**
+
+For an $(n\times K)$ matrix $A$ and a $(K\times m)$ matrix $B,$ we have
 
 i)  $\mathop{\mathrm{rank}}(A) \leq \min(n,K)$
 ii) $\mathop{\mathrm{rank}}(A) = \mathop{\mathrm{rank}}(A^{\top})$
@@ -987,7 +1213,7 @@ iii) $\mathop{\mathrm{rank}}(A B) \leq \min(\mathop{\mathrm{rank}}(A), \mathop{\
 iv) $\mathop{\mathrm{rank}}(A) = \mathop{\mathrm{rank}}(A^{\top} A) = \mathop{\mathrm{rank}}(A A^{\top})$.
 :::
 
-In `R`, we can compute the rank using the function `qr()`; in Python, we use the function `np.linalg.matrix_rank()`. Let's compute the rank of the matrices
+**In R and Python:** We compute the rank using the function `qr()` in `R` and the function `np.linalg.matrix_rank()` in Python. Let's compute the ranks of the matrices
 $$
 A = \begin{pmatrix}
 1 & 2 & 3 \\ 3 & 9 & 1 \\ 0 & 11 & 5
@@ -1043,109 +1269,53 @@ print(np.linalg.matrix_rank(X_2))
 ```
 :::
 
-
-::: {.callout-note}
-## Example: Running Example (Part 3) -- $X$ Has Full Column Rank
-
-To compute the OLS estimator, the $(2\times 2)$ matrix $X^{\top}X$ must be invertible. By the rank property iv) above,
-$$
-\mathop{\mathrm{rank}}\left(X^{\top}X\right)=\mathop{\mathrm{rank}}(X).
-$$
-Thus, $X^{\top}X$ is invertible if $X$ has **full column rank**, i.e., if $\mathop{\mathrm{rank}}(X)=2$.
-
-To check this, we solve the equation system $X\lambda=0$:
-$$
-\begin{pmatrix}
-1 & 1\\
-1 & 2\\
-1 & 3\\
-1 & 4
-\end{pmatrix}
-\begin{pmatrix}\lambda_1\\\lambda_2\end{pmatrix}
-=\begin{pmatrix}0\\0\\0\\0\end{pmatrix}
-\quad\Leftrightarrow\quad
-\begin{array}{rcl}
-\lambda_1+\lambda_2&=&0\quad\text{(row 1)}\\
-\lambda_1+2\lambda_2&=&0\quad\text{(row 2)}\\
-\lambda_1+3\lambda_2&=&0\quad\text{(row 3)}\\
-\lambda_1+4\lambda_2&=&0\quad\text{(row 4)}
-\end{array}
-$$
-
-::: {.spaced-list}
-* Row 2 minus row 1 gives $\lambda_2=0$.
-* Plugging $\lambda_2=0$ into row 1 gives $\lambda_1=0$.
-:::
-
-Thus, $\lambda=0$ is the only solution. That is, the two columns of $X$ are linearly independent and
-$$
-\mathop{\mathrm{rank}}(X)=2=K.
-$$
-In words: the second column (advertising) is not a multiple of the first column (the $1$s), i.e., the advertising expenses are not the same for all stores. Consequently, $X^{\top}X$ is invertible.
-
-We can check this with `R` or Python:
-
-::: {.panel-tabset}
-
-## R
-
-```{r}
-X <- cbind(1, c(1, 2, 3, 4))
-qr(X)$rank
-```
-
-## Python
-
-```python
-import numpy as np
-
-X = np.array([[1, 1],
-              [1, 2],
-              [1, 3],
-              [1, 4]])
-print(np.linalg.matrix_rank(X))
-```
-:::
-:::
-
 ### Nonsingular Matrix
 
-A square $(K \times K)$ matrix $A$ is called **nonsingular**
-if it has full rank, i.e., 
+**Nonsingular:** A square $(K \times K)$ matrix $A$ is called **nonsingular** if it has full column rank, i.e.,
 $$
 \mathop{\mathrm{rank}}(A) = K.
 $$
-Conversely, $A$ is called **singular** if it does not have
-full rank, i.e., 
+
+**Singular:** Conversely, $A$ is called **singular** if it does not have full column rank, i.e.,
 $$
 \mathop{\mathrm{rank}}(A) < K.
 $$
 
-
-
 ### Determinant
 
-Consider a square $(K \times K)$ matrix $A$. 
+**Determinant:** The **determinant** $\det(A)$ of a square $(K \times K)$ matrix $A$ is a single number. Its absolute value $|\det(A)|$ measures the volume of the geometric object formed by the columns of $A:$
 
-The determinant
-$\det(A)$ is a measure of the volume of the geometric object
-formed by the columns of $A$ 
+::: {.spaced-list}
+* a parallelogram for $K=2,$
+* a parallelepiped for $K=3,$ and
+* a hyper-parallelepiped for $K>3.$
+:::
 
-* a parallelogram for $K=2$, 
-* a parallelepiped for $K=3$, 
-* a hyper-parallelepiped for $K>3$. 
-
-For $(2 \times 2)$ matrices, the determinant is easy to calculate: 
+The exact definition of the determinant is technical and of little importance to us. For $(2 \times 2)$ matrices, however, the determinant is easy to calculate:
 $$
-A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \quad
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+\quad\Rightarrow\quad
 \det(A) = ad - bc.
 $$
+That is, we multiply the two entries on the main diagonal and subtract the product of the two off-diagonal entries.
 
-The exact definition of the determinant is
-technical and of little importance to us. 
+**Example:** For
+$$
+A=\begin{pmatrix} 1 & 2\\ 3 & 4\end{pmatrix}
+\quad\text{and}\quad
+B=\begin{pmatrix} 1 & 2\\ 2 & 4\end{pmatrix},
+$$
+we get
+$$
+\begin{aligned}
+\det(A)&=1\cdot 4-2\cdot 3=4-6=-2\neq 0,\\[2ex]
+\det(B)&=1\cdot 4-2\cdot 2=4-4=0.
+\end{aligned}
+$$
+The determinant of $B$ is zero, because the second column of $B$ is two times the first column, i.e., the two columns are linearly dependent. Geometrically, the two columns point in the same direction and span a "parallelogram" with zero area.
 
 ::: {.callout-tip appearance="minimal"}
-A useful relation is the following: 
+A useful relation is the following:
 $$
 \begin{aligned}
   \det(A) = 0 \quad &\Leftrightarrow \quad A \ \text{is singular} \\
@@ -1154,7 +1324,7 @@ $$
 $$
 :::
 
-In `R`, we compute the determinant using the function `det()`; in Python, we use the function `np.linalg.det()`. For the matrices $A$ and $B$ from the rank example above, we get:
+**In R and Python:** We compute the determinant using the function `det()` in `R` and the function `np.linalg.det()` in Python. For the $(3\times 3)$ matrices $A$ and $B$ from the code example in the Column Rank subsection, we get:
 
 ::: {.panel-tabset}
 
@@ -1186,85 +1356,182 @@ print(np.linalg.det(B))
 ```
 :::
 
-Since $\det(A) \neq 0$ and $\det(B) = 0$, we conclude that
+Since $\det(A) \neq 0$ and $\det(B) = 0,$ we conclude that
 
 ::: {.spaced-list}
 * $A$ is nonsingular and
 * $B$ is singular.
 :::
 
+::: {.callout-tip appearance="minimal"}
+**Overview: Full rank, nonsingular, nonzero determinant, invertible**
 
+For a square $(K\times K)$ matrix $A,$ the concepts of this section are linked as follows. As an outlook, we already include **invertibility**, which we define in the next subsection.
+
+$$
+\begin{aligned}
+  &A \ \text{is nonsingular, i.e., invertible} \\[2ex]
+  \Leftrightarrow \quad &\text{all $K$ columns of} \ A \ \text{are linearly independent} \\[2ex]
+  \Leftrightarrow \quad &A \ \text{has full column rank} \ (\mathop{\mathrm{rank}}(A)=K)\\[2ex]
+  \Leftrightarrow \quad &\text{the determinant is nonzero} \ (\det(A) \neq 0).
+\end{aligned}
+$$
+
+Similarly,
+$$
+\begin{aligned}
+  &A \ \text{is singular, i.e., not invertible} \\[2ex]
+  \Leftrightarrow \quad &A \ \text{has linearly dependent columns} \\[2ex]
+  \Leftrightarrow \quad &A \ \text{does not have full column rank} \ (\mathop{\mathrm{rank}}(A)<K)\\[2ex]
+  \Leftrightarrow \quad &\text{the determinant is zero} \ (\det(A) = 0).
+\end{aligned}
+$$
+:::
+
+::: {.callout-note}
+## Example: Running Example (Part 5) -- $X$ Has Full Column Rank
+
+To compute the OLS estimator, the $(2\times 2)$ matrix $X^{\top}X$ must be invertible, i.e., nonsingular (see the overview above). By the rank property iv),
+$$
+\mathop{\mathrm{rank}}\left(X^{\top}X\right)=\mathop{\mathrm{rank}}(X).
+$$
+Thus, $X^{\top}X$ has full rank, and is therefore invertible, if $X$ has **full column rank**, i.e., if $\mathop{\mathrm{rank}}(X)=2$.
+
+To check whether $X$ has full column rank, we solve the system of equations $X\lambda=0$:
+$$
+\begin{pmatrix}
+1 & 1\\
+1 & 2\\
+1 & 3\\
+1 & 4
+\end{pmatrix}
+\begin{pmatrix}\lambda_1\\\lambda_2\end{pmatrix}
+=\begin{pmatrix}0\\0\\0\\0\end{pmatrix}
+\quad\Leftrightarrow\quad
+\begin{array}{rcl}
+\lambda_1+\lambda_2&=&0\quad\text{(row 1)}\\
+\lambda_1+2\lambda_2&=&0\quad\text{(row 2)}\\
+\lambda_1+3\lambda_2&=&0\quad\text{(row 3)}\\
+\lambda_1+4\lambda_2&=&0\quad\text{(row 4)}
+\end{array}
+$$
+
+::: {.spaced-list}
+* Row 2 minus row 1 gives $\lambda_2=0$.
+* Plugging $\lambda_2=0$ into row 1 gives $\lambda_1=0$.
+:::
+
+Thus, $\lambda=0$ is the only solution. That is, the two columns of $X$ are linearly independent and
+$$
+\mathop{\mathrm{rank}}(X)=2=K.
+$$
+**In words:** The second column (advertising) is not a multiple of the first column (the $1$s), since the advertising expenses are not the same for all stores. Consequently, $\mathop{\mathrm{rank}}(X^{\top}X)=2,$ i.e., $X^{\top}X$ is nonsingular and thus invertible.
+
+We can check this with `R` or Python:
+
+::: {.panel-tabset}
+
+## R
+
+```{r}
+X <- cbind(1, c(1, 2, 3, 4))
+qr(X)$rank
+```
+
+## Python
+
+```python
+import numpy as np
+
+X = np.array([[1, 1],
+              [1, 2],
+              [1, 3],
+              [1, 4]])
+print(np.linalg.matrix_rank(X))
+```
+:::
+:::
 
 ### Inverse Matrix
 
+**Inverse:** The **inverse** $A^{-1}$ of a square $(K \times K)$ matrix $A$ is defined by the property
+$$
+A A^{-1} = A^{-1} A = I_K.
+$$
+That is, multiplying $A$ with its inverse from the left or from the right gives the identity matrix.
 
-The **inverse** ${A}^{-1}$ of a square $(K \times K)$ matrix
-$A$ is defined by the property
-$${A} {A}^{-1} = {A}^{-1} {A} ={I}_K.$$
-When multiplied from the left or the right, the inverse matrix produces
-the identity matrix. 
+The **inverse exists** if and only if $A$ is **nonsingular**, i.e., if $\det(A) \neq 0.$ Therefore, a nonsingular matrix is also called an **invertible matrix** (see the overview at the end of the previous subsection). Only square matrices can be inverted.
 
-
-The **inverse exists** if and only if ${A}$ is **nonsingular**, i.e., $\det(A) \neq 0$. Therefore, a nonsingular matrix is also called **invertible matrix**. 
-
-
-Note that only square matrices can be inverted.
+The inverse plays the role of division for matrices: for a nonzero number $a,$ we have $a\cdot a^{-1}=a\cdot\frac{1}{a}=1;$ for a nonsingular matrix $A,$ we have $AA^{-1}=I.$ However, there is no "fraction" $\frac{B}{A}$ for matrices, since $A^{-1}B$ and $BA^{-1}$ are in general different.
 
 For $(2 \times 2)$ matrices
 $$
-{A} = 
+A =
 \begin{pmatrix}
-a & b \\ 
+a & b \\
 c & d
-\end{pmatrix}\,,
+\end{pmatrix},
 $$
-there exists the simple formula
+there is a simple formula:
 $$
-{A}^{-1} = \frac{1}{\det({A})} \begin{pmatrix}d&-b\\-c&a\end{pmatrix}\,,
+A^{-1} = \frac{1}{\det(A)} \begin{pmatrix}d&-b\\-c&a\end{pmatrix},
 $$
-where $\det({A}) = ad - bc$. I.e., we swap the main diagonal
-elements, reverse the sign of the off-diagonal elements, and divide all
-entries by the determinant. 
+where $\det(A) = ad - bc.$ That is, we swap the main diagonal entries, reverse the signs of the off-diagonal entries, and divide all entries by the determinant.
 
-
-**Example:**
+**Example:** For
 $$
-\displaystyle{A}=\begin{pmatrix}5&6\\1&2\end{pmatrix}
-$$ 
-We have $\det({A}) = ad-bc=5\cdot2-6\cdot1=4$, and
+A=\begin{pmatrix}5&6\\1&2\end{pmatrix},
 $$
-{A}^{-1}= \frac{1}{4} \cdot \begin{pmatrix}2&-6\\-1&5\end{pmatrix}.
+we have $\det(A) = ad-bc=5\cdot2-6\cdot1=4,$ and thus
 $$
-Indeed, $A^{-1}$ is the inverse of $A$ since
+A^{-1}= \frac{1}{4} \begin{pmatrix}2&-6\\-1&5\end{pmatrix}.
+$$
+Indeed, $A^{-1}$ is the inverse of $A,$ since
 $$
 \begin{aligned}
-{A}{A}^{-1}
-& =\begin{pmatrix}5&6\\1&2\end{pmatrix} \, \frac{1}{4} \, \begin{pmatrix}2&-6\\-1&5\end{pmatrix}\\[2ex]
-&=\frac{1}{4} \, \begin{pmatrix}4&0\\0&4\end{pmatrix} 
-= \left(\begin{matrix}1 & 0 \\ 0 & 1 \end{matrix}\right)
-= {I}_2
+A A^{-1}
+&=\begin{pmatrix}5&6\\1&2\end{pmatrix} \frac{1}{4} \begin{pmatrix}2&-6\\-1&5\end{pmatrix}\\[2ex]
+&=\frac{1}{4} \begin{pmatrix}5\cdot 2+6\cdot(-1)&5\cdot(-6)+6\cdot 5\\1\cdot 2+2\cdot(-1)&1\cdot(-6)+2\cdot 5\end{pmatrix}\\[2ex]
+&=\frac{1}{4} \begin{pmatrix}4&0\\0&4\end{pmatrix}
+= \begin{pmatrix}1 & 0 \\ 0 & 1 \end{pmatrix}
+= I_2
 \end{aligned}
 $$
-and since 
+and
 $$
 \begin{aligned}
-{A}^{-1}{A}
+A^{-1}A
 &= \frac{1}{4} \begin{pmatrix}2&-6\\-1&5\end{pmatrix} \begin{pmatrix}5&6\\1&2\end{pmatrix} \\[2ex]
-&=\frac{1}{4}  \begin{pmatrix}4&0\\0&4\end{pmatrix} 
-= \left(\begin{matrix}1 & 0 \\ 0 & 1 \end{matrix}\right)
-= {I}_2
+&=\frac{1}{4} \begin{pmatrix}2\cdot 5+(-6)\cdot 1&2\cdot 6+(-6)\cdot 2\\(-1)\cdot 5+5\cdot 1&(-1)\cdot 6+5\cdot 2\end{pmatrix}\\[2ex]
+&=\frac{1}{4} \begin{pmatrix}4&0\\0&4\end{pmatrix}
+= \begin{pmatrix}1 & 0 \\ 0 & 1 \end{pmatrix}
+= I_2.
 \end{aligned}
 $$
 
-
-A general way to calculate the inverse of a square matrix is to
-solve the equation 
+For larger matrices, a general way to calculate the inverse is to solve the equation
 $$
 A A^{-1} = I
-$$ 
-with [Gaussian elimination](https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/11%3A_Systems_of_Equations_and_Inequalities/11.06%3A_Solving_Systems_with_Gaussian_Elimination). 
+$$
+with [Gaussian elimination](https://math.libretexts.org/Bookshelves/Algebra/Algebra_and_Trigonometry_1e_(OpenStax)/11%3A_Systems_of_Equations_and_Inequalities/11.06%3A_Solving_Systems_with_Gaussian_Elimination).
 
-In `R`, we compute the inverse using the function `solve()`; in Python, we use the function `np.linalg.inv()`. For the matrix $A$ from the example above, we get:
+::: {.callout-tip appearance="minimal"}
+**Inverse properties**
+
+For **nonsingular** $(K\times K)$ matrices $A,$ $B,$ and $C,$ we have
+
+i)  $({A}^{-1})^{-1} = {A}$
+ii) $({A}^{\top})^{-1} = ({A}^{-1})^{\top}$
+iii) $(\lambda{A})^{-1} = \frac{1}{\lambda}{A}^{-1}$
+     for any scalar $\lambda \neq 0$
+iv) $\det(A^{-1}) = \frac{1}{\det(A)}$
+v)  $({A} {B})^{-1} = {B}^{-1} {A}^{-1}$
+vi) $(A B C)^{-1} = C^{-1} B^{-1} A^{-1}$
+vii) If ${A}$ is symmetric, then ${A}^{-1}$ is
+     symmetric.
+:::
+
+**In R and Python:** We compute the inverse using the function `solve()` in `R` and the function `np.linalg.inv()` in Python. For the matrix $A$ from the example above, we get:
 
 ::: {.panel-tabset}
 
@@ -1300,60 +1567,16 @@ print(A @ A_inv)
 ```
 :::
 
-::: {.callout-tip appearance="minimal"}
-We have the following relationships between 
-
-* linear dependency,
-* invertibility, 
-* rank, and
-* determinant 
-
-of a $(K\times K)$ square matrix $A$:
-
-$$
-\begin{aligned}
-  &A \ \text{is nonsingular, i.e., invertible} \\[2ex]
-  \Leftrightarrow \quad &\text{all $K$ columns of} \ A \ \text{are linearly independent} \\[2ex]
-  \Leftrightarrow \quad &A \ \text{has full column rank} \ (\mathop{\mathrm{rank}}(A)=K)\\[2ex]
-  \Leftrightarrow \quad &\text{the determinant is nonzero} \ (\det(A) \neq 0).
-\end{aligned}
-$$
-
-Similarly, 
-$$
-\begin{aligned}
-  &A \ \text{is singular, i.e., not invertible} \\[2ex]
-  \Leftrightarrow \quad &A \ \text{has linearly dependent columns} \\[2ex]
-  \Leftrightarrow \quad &A \ \text{does not have full rank} \ (\mathop{\mathrm{rank}}(A)<K)\\[2ex]
-  \Leftrightarrow \quad &\text{the determinant is zero} \ (\det(A) = 0).
-\end{aligned}
-$$
-:::
-
-::: {.callout-tip appearance="minimal"}
-Important inverse properties for **nonsingular** matrices:
-
-i)  $({A}^{-1})^{-1} = {A}$
-ii) $({A}^{\top})^{-1} = ({A}^{-1})^{\top}$
-iii) $(\lambda{A})^{-1} = \frac{1}{\lambda}{A}^{-1}$
-     for any scalar $\lambda \neq 0$
-iv) $\det(A^{-1}) = \frac{1}{\det(A)}$
-v)  $({A} {B})^{-1} = {B}^{-1} {A}^{-1}$
-vi) $(A B C)^{-1} = C^{-1} B^{-1} A^{-1}$
-vii) If ${A}$ is symmetric, then ${A}^{-1}$ is
-     symmetric.
-:::
-
 ::: {.callout-note}
-## Example: Running Example (Part 4) -- The Inverse $(X^{\top}X)^{-1}$ and the OLS Estimator $\hat\beta$
+## Example: Running Example (Part 6) -- The Inverse $(X^{\top}X)^{-1}$ and the OLS Estimator $\hat\beta$
 
-We continue with the results from Parts 1--3.
+We continue with the results from Parts 1--5.
 
 **The inverse $(X^{\top}X)^{-1}$:** Since $X^{\top}X$ is a $(2\times 2)$ matrix, we can use the simple formula for the inverse of $(2\times 2)$ matrices. The determinant is
 $$
 \det\left(X^{\top}X\right)=4\cdot 30-10\cdot 10=120-100=20.
 $$
-Swapping the main diagonal elements, reversing the sign of the off-diagonal elements, and dividing by the determinant gives
+Swapping the main diagonal entries, reversing the signs of the off-diagonal entries, and dividing by the determinant gives
 $$
 \left(X^{\top}X\right)^{-1}=\frac{1}{20}\begin{pmatrix}
 30  & -10\\
@@ -1382,7 +1605,7 @@ Indeed, this is the inverse of $X^{\top}X,$ since
 =I_2.
 \end{align*}
 
-**The OLS estimator $\hat\beta$:** Now, we have all the pieces from Parts 2 and 4:
+**The OLS estimator $\hat\beta$:** Now, we have all the pieces: $X^{\top}Y$ from Part 4 and $\left(X^{\top}X\right)^{-1}$ from above:
 \begin{align*}
 \hat\beta
 &=\left(X^{\top}X\right)^{-1}X^{\top}Y\\[2ex]
@@ -1472,30 +1695,35 @@ print(X @ beta_hat)            # fitted values
 
 ## Further Concepts {#sec-MAfurther}
 
+::: {.callout-tip appearance="minimal"}
+**@sec-MAfurther is a reference chapter.** We will not discuss this section in the lectures. It collects two matrix properties that we need later, when we study the OLS estimator in @sec-MLR. You do not need to study it now. Come back here when a later chapter refers to it.
+:::
+
 ### Idempotent Matrix
 
-The square matrix $A$ is called **idempotent** if
-$A A = A$. The identity matrix is
-idempotent: $I_n I_n = I_n$. Another
-example is the matrix 
+**Idempotent:** A square matrix $A$ is called **idempotent** if
+$$
+A A = A.
+$$
+For instance, the identity matrix is idempotent, since $I_n I_n = I_n.$ Another example is the matrix
 $$
 A = \begin{pmatrix}
 4 & -1 \\ 12 & -3
-\end{pmatrix}.
-$$ 
-We have 
+\end{pmatrix},
+$$
+since
 $$
 \begin{aligned}
-A A 
+A A
 &= \begin{pmatrix}
 4 & -1 \\ 12 & -3
 \end{pmatrix}
 \begin{pmatrix}
 4 & -1 \\ 12 & -3
-\end{pmatrix} \\
+\end{pmatrix} \\[2ex]
 &= \begin{pmatrix}
-16-12 & -4+3 \\ 48-36 & -12+9
-\end{pmatrix} \\
+4\cdot 4+(-1)\cdot 12 & 4\cdot(-1)+(-1)\cdot(-3) \\ 12\cdot 4+(-3)\cdot 12 & 12\cdot(-1)+(-3)\cdot(-3)
+\end{pmatrix} \\[2ex]
 &= \begin{pmatrix}
 4 & -1 \\ 12 & -3
 \end{pmatrix}
@@ -1503,51 +1731,39 @@ A A
 \end{aligned}
 $$
 
-
-
 ### Definite Matrix
 
-The $(K \times K)$ square matrix $A$ is called 
-**positive definite** 
-if 
+**Positive Definite:** A square $(K \times K)$ matrix $A$ is called **positive definite** if
 $$
 c^{\top}Ac > 0\quad\text{for all vectors}\quad c\in \mathbb{R}^K\quad\text{with}\quad c\neq 0.
-$$ 
+$$
 
-The $(K \times K)$ square matrix $A$ is called 
-**negative definite** 
-if 
+**Negative Definite:** A square $(K \times K)$ matrix $A$ is called **negative definite** if
 $$
 c^{\top}Ac < 0\quad\text{for all vectors}\quad c\in \mathbb{R}^K\quad\text{with}\quad c\neq 0.
-$$ 
+$$
 
-
-The $(K \times K)$ square matrix $A$ is called 
-**positive semi-definite** 
-if
+**Positive Semi-Definite:** A square $(K \times K)$ matrix $A$ is called **positive semi-definite** if
 $$
 {c}^{\top}{Ac}\geq 0\quad \text{for all vectors}\quad c\in \mathbb{R}^K.
 $$
 
-
-The $(K \times K)$ square matrix $A$ is called 
-**negative semi-definite** 
-if
+**Negative Semi-Definite:** A square $(K \times K)$ matrix $A$ is called **negative semi-definite** if
 $$
 {c}^{\top}{Ac}\leq 0\quad \text{for all vectors}\quad c\in \mathbb{R}^K.
 $$
 
-
 ::: {.callout-tip appearance="minimal"}
-The definiteness of a matrix is the matrix-analog of the positiveness/negativeness of a scalar. Therefore, we use the notation
+**Notation**
 
-i)  $A > 0$  if $A$ is positive definite
-ii) $A < 0$  if $A$ is negative definite
-iii) $A \geq 0$  if $A$ is positive
-     semi-definite
-iv) $A \leq 0$  if $A$ is negative semi-definite
+The definiteness of a matrix is the matrix analog of the sign of a scalar. Therefore, we write
 
-The notation $A > B$ means that the matrix $A - B$ is positive definite, and $A \geq B$ means that $A - B$ is positive semi-definite. 
+i)  $A > 0$ if $A$ is positive definite,
+ii) $A < 0$ if $A$ is negative definite,
+iii) $A \geq 0$ if $A$ is positive semi-definite, and
+iv) $A \leq 0$ if $A$ is negative semi-definite.
+
+The notation $A > B$ means that the matrix $A - B$ is positive definite, and $A \geq B$ means that $A - B$ is positive semi-definite.
 :::
 
 **Example: the scalar case.** For $K=1,$ the matrix $A=a$ is just a number and $c$ is a scalar, so that
@@ -1584,52 +1800,36 @@ $$
 but $c^{\top}Bc=0$ for the nonzero vector $c=(1,-1)^{\top}.$ So $B$ is positive semi-definite ("$B\geq 0$"), but not positive definite, like the number $0,$ which is nonnegative but not positive.
 
 ::: {.callout-tip appearance="minimal"}
-Why this matters in econometrics: for a random vector $Z$ with variance matrix $Var(Z),$ the variance of the scalar random variable $c^{\top}Z$ is $Var(c^{\top}Z)=c^{\top}Var(Z)\,c\geq 0.$ Hence, every variance matrix is positive semi-definite, the matrix counterpart of a variance being nonnegative. The Gauss-Markov Theorem (@thm-GMTheorem) uses exactly this matrix ordering: $Var(\tilde\beta|X)\geq Var(\hat\beta|X)$ means that $Var(\tilde\beta|X)-Var(\hat\beta|X)$ is positive semi-definite.
+**Why this matters in econometrics:** For a random vector $Z$ with variance matrix $Var(Z),$ the variance of the scalar random variable $c^{\top}Z$ is $Var(c^{\top}Z)=c^{\top}Var(Z)\,c\geq 0.$ Hence, every variance matrix is positive semi-definite, the matrix counterpart of a variance being nonnegative. The Gauss-Markov Theorem (@thm-GMTheorem) uses exactly this matrix ordering: $Var(\tilde\beta|X)\geq Var(\hat\beta|X)$ means that $Var(\tilde\beta|X)-Var(\hat\beta|X)$ is positive semi-definite.
 :::
 
-
-The $(K \times K)$ square matrix $A$ is called 
-**indefinite** if there are vectors $c,\tilde{c}\in\mathbb{R}^K$ such that 
+**Indefinite:** A square $(K \times K)$ matrix $A$ is called **indefinite** if there are vectors $c,\tilde{c}\in\mathbb{R}^K$ such that
 $$
 c^{\top}Ac< 0 < \tilde{c}^{\top}{A\tilde{c}}.
 $$
-In this case, the matrix $A$ is neither positive semi-definite nor negative semi-definite. 
-
-
-
+In this case, the matrix $A$ is neither positive semi-definite nor negative semi-definite.
 
 ## Matrix Calculus {#sec-MAcalculus}
 
-Let $f(\beta_1, \ldots, \beta_K) = f({\beta})$ be a
-twice-differentiable real-valued function that depends on some vector
-$\beta = (\beta_1, \ldots, \beta_K)^{\top}$. Examples that
-frequently appear in econometrics are functions of the inner product
-form $f(\beta) = a^{\top} \beta$, where
-$a \in \mathbb R^K$, and functions of the sandwich form
-$f(\beta) = \beta^{\top} A \beta$,
-where $A \in \mathbb R^{K \times K}$.
+Let $f(\beta_1, \ldots, \beta_K) = f(\beta)$ be a twice-differentiable real-valued function of the vector $\beta = (\beta_1, \ldots, \beta_K)^{\top}.$ Two types of functions frequently appear in econometrics:
+
+::: {.spaced-list}
+* functions of the **inner product form** $f(\beta) = a^{\top} \beta$ with $a \in \mathbb R^K,$ and
+* functions of the **sandwich form** $f(\beta) = \beta^{\top} A \beta$ with $A \in \mathbb R^{K \times K}.$
+:::
 
 ### Gradient
 
-The **first derivatives vector** or **gradient** is 
+**Gradient:** The **first derivatives vector** or **gradient** of $f$ is the $(K\times 1)$ vector
 $$
-\frac{\partial f(\beta)}{\partial{\beta}}  = \begin{pmatrix}\frac{\partial f(\beta)}{\partial \beta_1} \\ \vdots \\ \frac{\partial f(\beta)}{\partial \beta_K} \end{pmatrix}
-$$ 
-If the gradient is evaluated at some particular value
-$\beta = b$, we write 
+\frac{\partial f(\beta)}{\partial{\beta}}  = \begin{pmatrix}\frac{\partial f(\beta)}{\partial \beta_1} \\ \vdots \\ \frac{\partial f(\beta)}{\partial \beta_K} \end{pmatrix}.
 $$
-\frac{\partial f}{\partial{\beta}}(b)
-$$ 
+If the gradient is evaluated at a particular value $\beta = b,$ we write
+$$
+\frac{\partial f}{\partial{\beta}}(b).
+$$
 
-Note that an inner product can be viewed as a linear function in $\beta\in\mathbb{R}^K$
-$$
-f(\beta) = a^{\top} \beta
-$$
-and a sandwich form as a quadratic function in $\beta\in\mathbb{R}^K$
-$$
-f(\beta) = \beta^{\top} A\beta.
-$$
-Useful properties for inner products and sandwich forms are
+The inner product form $f(\beta) = a^{\top} \beta$ is a linear function of $\beta\in\mathbb{R}^K,$ and the sandwich form $f(\beta) = \beta^{\top} A\beta$ is a quadratic function of $\beta\in\mathbb{R}^K.$ Their gradients are
 $$
 \begin{aligned}
 (i)& \quad &&\frac{\partial (a^{\top} \beta)}{\partial \beta}  = a \\[2ex]
@@ -1639,64 +1839,52 @@ $$
 
 ### Hessian
 
-The **second derivatives matrix** or **Hessian** is the $(K \times K)$
-matrix 
+**Hessian:** The **second derivatives matrix** or **Hessian** of $f$ is the $(K \times K)$ matrix
 $$
     \frac{\partial^2 f(\beta)}{\partial{\beta }\partial {\beta}^{\top}}
-    =  \begin{pmatrix}\frac{\partial^2 f(\beta)}{\partial \beta_1 \partial \beta_1} & \ldots & \frac{\partial^2 f(\beta)}{\partial \beta_K \partial \beta_1} \\ 
+    =  \begin{pmatrix}\frac{\partial^2 f(\beta)}{\partial \beta_1 \partial \beta_1} & \ldots & \frac{\partial^2 f(\beta)}{\partial \beta_K \partial \beta_1} \\
     \vdots & & \vdots \\
     \frac{\partial^2 f(\beta)}{\partial \beta_1 \partial \beta_K} & \ldots & \frac{\partial^2 f(\beta)}{\partial \beta_K \partial \beta_K}
     \end{pmatrix}.
 $$
 
-If the Hessian is evaluated at some particular value
-$\beta = b$, we write 
+If the Hessian is evaluated at a particular value $\beta = b,$ we write
 $$
-\frac{\partial^2 f}{\partial{\beta }\partial {\beta}^{\top}}(b)
+\frac{\partial^2 f}{\partial{\beta }\partial {\beta}^{\top}}(b).
 $$
-
 The Hessian is symmetric.
 
-The Hessian of a sandwich form function $f(\beta) = \beta^{\top} A\beta$ is 
+The Hessian of the sandwich form $f(\beta) = \beta^{\top} A\beta$ is
 $$
   \frac{\partial^2 ( \beta^{\top} A \beta)}{\partial \beta \partial \beta^{\top}}  = A + A^{\top}.
 $$
 
 ### Optimization
 
-Recall the *first-order* (necessary) and *second-order* (sufficient)
-conditions for an optimum (maximum or minimum) in the univariate case:
+Recall the *first-order* (necessary) and *second-order* (sufficient) conditions for an optimum (maximum or minimum) of a univariate function:
 
--   **First-order condition**: the first derivative evaluated at the
-    optimum is zero.
--   **Second-order condition**: the second derivative at the optimum is
-    negative for a maximum and positive for a minimum.
+::: {.spaced-list}
+* **First-order condition:** The first derivative at the optimum is zero.
+* **Second-order condition:** The second derivative at the optimum is negative for a maximum and positive for a minimum.
+:::
 
-Similarly, we formulate first and second-order conditions for a multivariate function
-$f(\beta).$ The **first-order condition** for an optimum
-(maximum or minimum) at $b$ is 
+Similarly, we formulate first- and second-order conditions for a multivariate function $f(\beta).$ The **first-order condition** for an optimum (maximum or minimum) at $b$ is
 $$
 \frac{\partial f}{\partial{\beta}}(b) = \begin{pmatrix}\frac{\partial f}{\partial \beta_1}(b) \\ \vdots \\ \frac{\partial f}{\partial \beta_K}(b) \end{pmatrix} = 0.
-$$ 
-The **second-order condition** is 
+$$
+The **second-order condition** is
 $$
 \begin{aligned}
   &\frac{\partial^2 f}{\partial{\beta }\partial {\beta}^{\top}}(b) > 0 \quad \text{for a minimum at} \ b, \\
   &\frac{\partial^2 f}{\partial{\beta }\partial {\beta}^{\top}}(b) < 0 \quad \text{for a maximum at} \ b.
-\end{aligned} 
+\end{aligned}
 $$
-Recall that, in the context of matrices, the notation
+Here, "$> 0$" means positive definite and "$< 0$" means negative definite (see @sec-MAfurther).
 
-* "$> 0$" means positive definite, and 
-* "$< 0$" means negative definite.
-
-
-
-
-<!-- 
 ## Exercises
 
-* [Exercises for Chapter 3](https://www.dropbox.com/scl/fi/zbqj9whsmd20mhbveipjh/Ch3_Exercises1.pdf?rlkey=xy9745yjiku05aex0i01tgt6j&st=s47gftwg&dl=0)
+The exercises are based on the examples in this chapter, in particular on the running example. They are your main resource for preparing for the exam. About half of them are single-choice questions, as in the exam. All of them can be solved without a computer. However, reading the script remains advisable, particularly if you aim for a top grade: the exercises cannot cover every concept and every connection between them.
 
-* [Exercises for Chapter 3 with Solutions](https://www.dropbox.com/scl/fi/ep50rtkfruye004mhlev8/Ch3_Exercises_with_Solutions1.pdf?rlkey=9u23jyj6o76zhjgctt9q755xj&st=6z4iq2zu&dl=0) 
- -->
+* [Exercises for Chapter 4](exercises/pdf/Ch4_Exercises.pdf)
+
+* [Exercises for Chapter 4 with Solutions](exercises/pdf/Ch4_Exercises_with_Solutions.pdf)

@@ -1,0 +1,41 @@
+<<echo=FALSE, results=hide>>=
+## Script: Section "Matrix-Matrix Multiplication" and Running Example (Parts 3 and 4)
+n <- sample(c(50, 100, 200), 1)
+K <- sample(c(3, 4, 5), 1)
+@
+
+\begin{question}
+\textbf{Dimensions of Matrix Products} (Script: Section ``Matrix-Matrix Multiplication'' and Running Example, Parts 3 and 4)
+
+A retail chain explains the sales of its $n=\Sexpr{n}$ stores by $K=\Sexpr{K}$ predictors (including the constant for the intercept). In the regression model $Y=X\beta+\varepsilon$, the data matrix $X$ is $(\Sexpr{n}\times\Sexpr{K})$, and the outcome vector $Y$ and the error vector $\varepsilon$ are $(\Sexpr{n}\times 1)$. Which of the following statements is correct?
+\begin{answerlist}
+  \item $X^{\top}X$ is a $(\Sexpr{K}\times\Sexpr{K})$ matrix and $X^{\top}Y$ is a $(\Sexpr{K}\times 1)$ vector.
+  \item $X^{\top}X$ is a $(\Sexpr{n}\times\Sexpr{n})$ matrix and $X^{\top}Y$ is a $(\Sexpr{n}\times 1)$ vector.
+  \item The coefficient vector $\beta$ is $(\Sexpr{n}\times 1)$, since the model has one equation per store.
+  \item The product $XY$ is a $(\Sexpr{n}\times 1)$ vector.
+\end{answerlist}
+\end{question}
+
+\begin{solution}
+The product of an $(n\times K)$ matrix and a $(K\times m)$ matrix is only defined if the two inner dimensions coincide. The result has the two outer dimensions, i.e., it is $(n\times m)$:
+$$
+\underset{(n\times K)}{A}\;\underset{(K\times m)}{B}=\underset{(n\times m)}{AB}.
+$$
+Here, $X^{\top}$ is $(\Sexpr{K}\times\Sexpr{n})$. Thus,
+$$
+\underset{(\Sexpr{K}\times\Sexpr{n})}{X^{\top}}\;\underset{(\Sexpr{n}\times\Sexpr{K})}{X}=\underset{(\Sexpr{K}\times\Sexpr{K})}{X^{\top}X}
+\quad\text{and}\quad
+\underset{(\Sexpr{K}\times\Sexpr{n})}{X^{\top}}\;\underset{(\Sexpr{n}\times 1)}{Y}=\underset{(\Sexpr{K}\times 1)}{X^{\top}Y}.
+$$
+\begin{answerlist}
+  \item True.
+  \item False. This mixes up $X^{\top}X$ with $XX^{\top}$. The $(\Sexpr{n}\times\Sexpr{n})$ matrix is $\underset{(\Sexpr{n}\times\Sexpr{K})}{X}\;\underset{(\Sexpr{K}\times\Sexpr{n})}{X^{\top}}$. Likewise, $X^{\top}Y$ has $\Sexpr{K}$ entries (one per coefficient), not $\Sexpr{n}$.
+  \item False. $\beta$ contains one coefficient per predictor, i.e., it is $(\Sexpr{K}\times 1)$. Only then is $X\beta$ defined: $\underset{(\Sexpr{n}\times\Sexpr{K})}{X}\;\underset{(\Sexpr{K}\times 1)}{\beta}$ is $(\Sexpr{n}\times 1)$, like $Y$ and $\varepsilon$.
+  \item False. $X$ has $\Sexpr{K}$ columns, but $Y$ has $\Sexpr{n}$ rows. Since $\Sexpr{K}\neq\Sexpr{n}$, the matrices are not conformable and $XY$ is not defined.
+\end{answerlist}
+\end{solution}
+
+\exname{Dimensions of Matrix Products}
+\extype{schoice}
+\exsolution{1000}
+\exshuffle{4}

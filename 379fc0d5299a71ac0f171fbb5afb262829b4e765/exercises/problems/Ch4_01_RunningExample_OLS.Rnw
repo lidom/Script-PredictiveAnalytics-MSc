@@ -1,0 +1,113 @@
+<<echo=FALSE, results=hide>>=
+## Script: Running Example (Parts 1-6) in Chapter "Interlude: Matrix Algebra"
+## Same setting as in the script, new numbers. By construction:
+##   det(X'X) = 20 and the OLS estimates are integers.
+s  <- sample(c(0, 1, 2), 1)          # smallest advertising expense
+b1 <- sample(c(3, 4, 5), 1)          # intercept
+b2 <- sample(c(2, 4, 5), 1)          # slope
+k  <- sample(c(1, 2), 1)             # size of the deviations from the regression line
+x  <- s + 0:3                        # advertising expenses
+e  <- k * c(1, -1, -1, 1)            # deviations (orthogonal to both columns of X)
+Y  <- b1 + b2 * x + e                # sales
+
+Sx  <- sum(x);  Sxx <- sum(x^2)
+SY  <- sum(Y);  SxY <- sum(x * Y)
+dt  <- 4 * Sxx - Sx^2                # = 20
+num1 <- Sxx * SY - Sx * SxY
+num2 <- -Sx * SY + 4 * SxY
+
+@
+
+\begin{question}
+\textbf{The OLS Estimator in Matrix Notation} (Script: Running Example, Parts 1--6)
+
+A retail chain records last month's sales $Y_i$ (in 1000 Euro) and advertising expenses $X_{i2}$ (in 1000 Euro) of $n=4$ stores:
+\begin{center}
+\begin{tabular}{ccc}
+Store $i$ & Sales $Y_i$ & Advertising $X_{i2}$\\\hline
+1 & $\Sexpr{Y[1]}$ & $\Sexpr{x[1]}$\\
+2 & $\Sexpr{Y[2]}$ & $\Sexpr{x[2]}$\\
+3 & $\Sexpr{Y[3]}$ & $\Sexpr{x[3]}$\\
+4 & $\Sexpr{Y[4]}$ & $\Sexpr{x[4]}$
+\end{tabular}
+\end{center}
+We use the regression model $Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i$, $i=1,\dots,4$, which reads $Y=X\beta+\varepsilon$ in matrix notation. Solve the following tasks by hand.
+\begin{enumerate}
+  \item Write down the outcome vector $Y$, the data matrix $X$, its transpose $X^{\top}$, and the predictor vector $X_3$ of store~3. State the dimension of each of them.
+  \item Compute the matrix $X^{\top}X$ and the vector $X^{\top}Y$.
+  \item Compute the determinant $\det(X^{\top}X)$. Is $X^{\top}X$ invertible? If yes, compute $(X^{\top}X)^{-1}$ and check your result.
+  \item Compute the OLS estimate $\hat\beta=(X^{\top}X)^{-1}X^{\top}Y$.
+\end{enumerate}
+\end{question}
+
+\begin{solution}
+\begin{enumerate}
+  \item The outcome vector stacks the sales of the four stores. Each row of the data matrix contains the data of one store: a $1$ for the intercept and the store's advertising expense.
+  $$
+  \underset{(4\times 1)}{Y}=\begin{pmatrix}\Sexpr{Y[1]}\\\Sexpr{Y[2]}\\\Sexpr{Y[3]}\\\Sexpr{Y[4]}\end{pmatrix},
+  \qquad
+  \underset{(4\times 2)}{X}=\begin{pmatrix}1 & \Sexpr{x[1]}\\ 1 & \Sexpr{x[2]}\\ 1 & \Sexpr{x[3]}\\ 1 & \Sexpr{x[4]}\end{pmatrix}.
+  $$
+  Transposing turns the columns of $X$ into rows:
+  $$
+  \underset{(2\times 4)}{X^{\top}}=\begin{pmatrix}1 & 1 & 1 & 1\\ \Sexpr{x[1]} & \Sexpr{x[2]} & \Sexpr{x[3]} & \Sexpr{x[4]}\end{pmatrix}.
+  $$
+  The predictor vector of store 3 is the (column) vector of the third row of $X$:
+  $$
+  \underset{(2\times 1)}{X_3}=\begin{pmatrix}1\\\Sexpr{x[3]}\end{pmatrix}.
+  $$
+  \item $X^{\top}$ is $(2\times 4)$ and $X$ is $(4\times 2)$. The inner dimensions coincide (both $4$), so the product exists and is a $(2\times 2)$ matrix. The $(i,j)$-th entry is the inner product of the $i$-th row of $X^{\top}$ with the $j$-th column of $X$:
+  \begin{align*}
+  X^{\top}X
+  &=\begin{pmatrix}1 & 1 & 1 & 1\\ \Sexpr{x[1]} & \Sexpr{x[2]} & \Sexpr{x[3]} & \Sexpr{x[4]}\end{pmatrix}\begin{pmatrix}1 & \Sexpr{x[1]}\\ 1 & \Sexpr{x[2]}\\ 1 & \Sexpr{x[3]}\\ 1 & \Sexpr{x[4]}\end{pmatrix}\\[1ex]
+  &=\begin{pmatrix}
+  1\cdot 1+1\cdot 1+1\cdot 1+1\cdot 1 & 1\cdot \Sexpr{x[1]}+1\cdot \Sexpr{x[2]}+1\cdot \Sexpr{x[3]}+1\cdot \Sexpr{x[4]}\\
+  \Sexpr{x[1]}\cdot 1+\Sexpr{x[2]}\cdot 1+\Sexpr{x[3]}\cdot 1+\Sexpr{x[4]}\cdot 1 & \Sexpr{x[1]}\cdot \Sexpr{x[1]}+\Sexpr{x[2]}\cdot \Sexpr{x[2]}+\Sexpr{x[3]}\cdot \Sexpr{x[3]}+\Sexpr{x[4]}\cdot \Sexpr{x[4]}
+  \end{pmatrix}\\[1ex]
+  &=\begin{pmatrix}4 & \Sexpr{Sx}\\ \Sexpr{Sx} & \Sexpr{Sxx}\end{pmatrix}.
+  \end{align*}
+  $X^{\top}$ is $(2\times 4)$ and $Y$ is $(4\times 1)$, so $X^{\top}Y$ is a $(2\times 1)$ vector:
+  \begin{align*}
+  X^{\top}Y
+  &=\begin{pmatrix}1 & 1 & 1 & 1\\ \Sexpr{x[1]} & \Sexpr{x[2]} & \Sexpr{x[3]} & \Sexpr{x[4]}\end{pmatrix}\begin{pmatrix}\Sexpr{Y[1]}\\\Sexpr{Y[2]}\\\Sexpr{Y[3]}\\\Sexpr{Y[4]}\end{pmatrix}\\[1ex]
+  &=\begin{pmatrix}
+  1\cdot \Sexpr{Y[1]}+1\cdot \Sexpr{Y[2]}+1\cdot \Sexpr{Y[3]}+1\cdot \Sexpr{Y[4]}\\
+  \Sexpr{x[1]}\cdot \Sexpr{Y[1]}+\Sexpr{x[2]}\cdot \Sexpr{Y[2]}+\Sexpr{x[3]}\cdot \Sexpr{Y[3]}+\Sexpr{x[4]}\cdot \Sexpr{Y[4]}
+  \end{pmatrix}
+  =\begin{pmatrix}\Sexpr{SY}\\ \Sexpr{SxY}\end{pmatrix}.
+  \end{align*}
+  \item For a $(2\times 2)$ matrix, the determinant is ``main diagonal product minus off-diagonal product'':
+  $$
+  \det(X^{\top}X)=4\cdot\Sexpr{Sxx}-\Sexpr{Sx}\cdot\Sexpr{Sx}=\Sexpr{4*Sxx}-\Sexpr{Sx^2}=\Sexpr{dt}.
+  $$
+  Since $\det(X^{\top}X)\neq 0$, the matrix $X^{\top}X$ is nonsingular, i.e., invertible. For the inverse, we swap the two main diagonal entries, reverse the signs of the two off-diagonal entries, and divide by the determinant:
+  $$
+  (X^{\top}X)^{-1}=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{Sxx} & \Sexpr{-Sx}\\ \Sexpr{-Sx} & 4\end{pmatrix}.
+  $$
+  \textbf{Check:} The product with $X^{\top}X$ must give the identity matrix:
+  \begin{align*}
+  (X^{\top}X)(X^{\top}X)^{-1}
+  &=\begin{pmatrix}4 & \Sexpr{Sx}\\ \Sexpr{Sx} & \Sexpr{Sxx}\end{pmatrix}\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{Sxx} & \Sexpr{-Sx}\\ \Sexpr{-Sx} & 4\end{pmatrix}\\[1ex]
+  &=\frac{1}{\Sexpr{dt}}\begin{pmatrix}
+  4\cdot\Sexpr{Sxx}+\Sexpr{Sx}\cdot(\Sexpr{-Sx}) & 4\cdot(\Sexpr{-Sx})+\Sexpr{Sx}\cdot 4\\
+  \Sexpr{Sx}\cdot\Sexpr{Sxx}+\Sexpr{Sxx}\cdot(\Sexpr{-Sx}) & \Sexpr{Sx}\cdot(\Sexpr{-Sx})+\Sexpr{Sxx}\cdot 4
+  \end{pmatrix}\\[1ex]
+  &=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{dt} & 0\\ 0 & \Sexpr{dt}\end{pmatrix}
+  =\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}=I_2.
+  \end{align*}
+  \item We multiply the $(2\times 2)$ matrix $(X^{\top}X)^{-1}$ with the $(2\times 1)$ vector $X^{\top}Y$ from (b):
+  \begin{align*}
+  \hat\beta
+  &=(X^{\top}X)^{-1}X^{\top}Y\\[1ex]
+  &=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{Sxx} & \Sexpr{-Sx}\\ \Sexpr{-Sx} & 4\end{pmatrix}\begin{pmatrix}\Sexpr{SY}\\ \Sexpr{SxY}\end{pmatrix}\\[1ex]
+  &=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{Sxx}\cdot\Sexpr{SY}+(\Sexpr{-Sx})\cdot\Sexpr{SxY}\\ (\Sexpr{-Sx})\cdot\Sexpr{SY}+4\cdot\Sexpr{SxY}\end{pmatrix}\\[1ex]
+  &=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{Sxx*SY}-\Sexpr{Sx*SxY}\\ \Sexpr{-Sx*SY}+\Sexpr{4*SxY}\end{pmatrix}
+  =\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{num1}\\ \Sexpr{num2}\end{pmatrix}
+  =\begin{pmatrix}\Sexpr{b1}\\ \Sexpr{b2}\end{pmatrix}.
+  \end{align*}
+\end{enumerate}
+\end{solution}
+
+\exname{The OLS Estimator in Matrix Notation}
+\extype{string}
+\exsolution{nil}

@@ -1,0 +1,85 @@
+<<echo=FALSE, results=hide>>=
+## Script: Rules for matrix multiplication (incl. "Careful"), Section "Transposition",
+##         Section "Inverse Matrix" (inverse properties), Running Example (Parts 3, 4, 6)
+## No random numbers: the problem is purely symbolic.
+@
+
+\begin{question}
+\textbf{Simplifying Matrix Expressions} (Script: Rules for matrix multiplication, Sections ``Transposition'' and ``Inverse Matrix'')
+
+Let $Y=X\beta+\varepsilon$ be the regression model in matrix notation, where $Y$ and $\varepsilon$ are $(n\times 1)$ vectors, $X$ is an $(n\times K)$ data matrix with full column rank, and $\beta$ is a $(K\times 1)$ vector. Thus, $X^{\top}X$ is invertible. Simplify the following expressions as far as possible. For every step, state the rule you use.
+\begin{enumerate}
+  \item $\left(X^{\top}X\right)^{-1}X^{\top}X\beta$
+  \item The OLS estimator $\hat\beta=\left(X^{\top}X\right)^{-1}X^{\top}Y$ after plugging in the model $Y=X\beta+\varepsilon$. Show that
+  $$
+  \hat\beta=\beta+\left(X^{\top}X\right)^{-1}X^{\top}\varepsilon,
+  $$
+  and check that the dimensions of all terms fit.
+  \item $\left(\left(X^{\top}X\right)^{-1}X^{\top}\right)^{\top}$
+  \item $(Y-Xb)^{\top}(Y-Xb)$ for a $(K\times 1)$ vector $b$. Show that
+  $$
+  (Y-Xb)^{\top}(Y-Xb)=Y^{\top}Y-2\,Y^{\top}Xb+b^{\top}X^{\top}Xb.
+  $$
+  \emph{Hint:} $Y^{\top}Xb$ is a scalar.
+\end{enumerate}
+\end{question}
+
+\begin{solution}
+\begin{enumerate}
+  \item By the associativity rule, we may group the matrices as we like (but we must not change their order). The inverse times the matrix gives the identity matrix, and multiplying with the identity matrix changes nothing:
+  \begin{align*}
+  \left(X^{\top}X\right)^{-1}X^{\top}X\beta
+  &=\underbrace{\left[\left(X^{\top}X\right)^{-1}\left(X^{\top}X\right)\right]}_{=I_K}\beta\quad\text{(associativity)}\\[1ex]
+  &=I_K\,\beta\quad\text{(definition of the inverse)}\\[1ex]
+  &=\beta\quad\text{(identity element)}.
+  \end{align*}
+  \textbf{Careful:} We cannot ``cancel'' $X^{\top}$ or $X$ on their own. Since $X$ is not square, $X^{-1}$ does not exist. Only the square matrix $X^{\top}X$ has an inverse.
+  \item We plug in $Y=X\beta+\varepsilon$ and use the distributivity rule $A(B+D)=AB+AD$:
+  \begin{align*}
+  \hat\beta
+  &=\left(X^{\top}X\right)^{-1}X^{\top}Y\\[1ex]
+  &=\left(X^{\top}X\right)^{-1}X^{\top}\left(X\beta+\varepsilon\right)\quad\text{(plug in the model)}\\[1ex]
+  &=\left(X^{\top}X\right)^{-1}X^{\top}X\beta+\left(X^{\top}X\right)^{-1}X^{\top}\varepsilon\quad\text{(distributivity)}\\[1ex]
+  &=\beta+\left(X^{\top}X\right)^{-1}X^{\top}\varepsilon\quad\text{(by (a))}.
+  \end{align*}
+  \textbf{Dimensions:} $X^{\top}X$ and its inverse are $(K\times K)$, and $X^{\top}\varepsilon$ is $(K\times n)(n\times 1)=(K\times 1)$. Thus,
+  $$
+  \underset{(K\times 1)}{\hat\beta}=\underset{(K\times 1)}{\beta}+\underset{(K\times K)}{\left(X^{\top}X\right)^{-1}}\;\underset{(K\times 1)}{X^{\top}\varepsilon}.
+  $$
+  The product on the right is $(K\times 1)$, so all three terms are $(K\times 1)$ vectors and can be added.
+
+  \textbf{In words:} The OLS estimator equals the true $\beta$ plus an error part that depends on the errors $\varepsilon$. We will use this decomposition in the chapter on the multiple linear regression model.
+  \item Transposing a product reverses the order of the factors, $(AB)^{\top}=B^{\top}A^{\top}$:
+  \begin{align*}
+  \left(\left(X^{\top}X\right)^{-1}X^{\top}\right)^{\top}
+  &=\left(X^{\top}\right)^{\top}\left(\left(X^{\top}X\right)^{-1}\right)^{\top}\quad\text{(product transposition)}\\[1ex]
+  &=X\left(\left(X^{\top}X\right)^{-1}\right)^{\top}\quad\text{(transposing twice gives the original matrix)}\\[1ex]
+  &=X\left(X^{\top}X\right)^{-1}.
+  \end{align*}
+  In the last step, we use that $X^{\top}X$ is symmetric (since $(X^{\top}X)^{\top}=X^{\top}(X^{\top})^{\top}=X^{\top}X$), and that the inverse of a symmetric matrix is again symmetric (inverse property vii). Thus, transposing $\left(X^{\top}X\right)^{-1}$ does not change it.
+  \item \textbf{Step 1:} By the transposition rules, $(Y-Xb)^{\top}=Y^{\top}-(Xb)^{\top}=Y^{\top}-b^{\top}X^{\top}$.
+
+  \textbf{Step 2:} We multiply out with the distributivity rules, keeping the order of all factors:
+  \begin{align*}
+  (Y-Xb)^{\top}(Y-Xb)
+  &=\left(Y^{\top}-b^{\top}X^{\top}\right)(Y-Xb)\quad\text{(Step 1)}\\[1ex]
+  &=Y^{\top}Y-Y^{\top}Xb-b^{\top}X^{\top}Y+b^{\top}X^{\top}Xb\quad\text{(distributivity)}.
+  \end{align*}
+
+  \textbf{Step 3:} $Y^{\top}Xb$ is $(1\times n)(n\times K)(K\times 1)=(1\times 1)$, i.e., a scalar. A scalar does not change when we transpose it. Thus,
+  $$
+  Y^{\top}Xb=\left(Y^{\top}Xb\right)^{\top}=b^{\top}X^{\top}\left(Y^{\top}\right)^{\top}=b^{\top}X^{\top}Y,
+  $$
+  where we used the transposition rule $(ABC)^{\top}=C^{\top}B^{\top}A^{\top}$. So, the two middle terms are equal, and
+  \begin{align*}
+  (Y-Xb)^{\top}(Y-Xb)
+  &=Y^{\top}Y-Y^{\top}Xb-Y^{\top}Xb+b^{\top}X^{\top}Xb\\[1ex]
+  &=Y^{\top}Y-2\,Y^{\top}Xb+b^{\top}X^{\top}Xb.
+  \end{align*}
+  \textbf{In words:} $(Y-Xb)^{\top}(Y-Xb)$ is the inner product of the residual vector $Y-Xb$ with itself, i.e., the sum of squared residuals. The OLS estimator minimizes this expression with respect to $b$.
+\end{enumerate}
+\end{solution}
+
+\exname{Simplifying Matrix Expressions}
+\extype{string}
+\exsolution{nil}

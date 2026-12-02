@@ -820,7 +820,7 @@ The projection matrices $P_X$ and $M_X$ have some nice properties:
 $$
 P_X=P_X^{\top}\quad\text{ and }\quad M_X=M_X^{\top}
 $$
-(b) $P_X$ and $M_X$ are **idempotent**, i.e. 
+(b) $P_X$ and $M_X$ are **idempotent** (see @sec-MAfurther), i.e. 
 $$
 P_XP_X=P_X\quad\text{ and }\quad M_X M_X=M_X
 $$
@@ -1151,7 +1151,7 @@ $$
 \Leftrightarrow\quad&Var(\tilde\beta|X)-Var(\hat\beta|X)=\underset{(K\times K)}{D},
 \end{align*}
 $$
-where $D$ is a *positive semidefinite* $(K\times K)$ matrix which implies that 
+where $D$ is a *positive semidefinite* $(K\times K)$ matrix (see @sec-MAfurther), which implies that 
 $$
 Var(\tilde{\beta}_k|X) \geq Var(\hat\beta_k | X)
 $$ 

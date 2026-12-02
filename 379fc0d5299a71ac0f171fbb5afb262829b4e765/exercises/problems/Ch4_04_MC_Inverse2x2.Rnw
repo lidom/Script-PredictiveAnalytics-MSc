@@ -1,0 +1,62 @@
+<<echo=FALSE, results=hide>>=
+## Script: Sections "Determinant" and "Inverse Matrix"
+repeat {
+  a <- sample(1:6, 1); b <- sample(1:6, 1)
+  cc <- sample(1:6, 1); d <- sample(1:6, 1)
+  dt <- a * d - b * cc
+  if (dt %in% c(2, 3, 4, 5) && a != d && b != cc) break
+}
+@
+
+\begin{question}
+\textbf{Inverse of a $(2\times 2)$ Matrix} (Script: Sections ``Determinant'' and ``Inverse Matrix'')
+
+Consider the matrix
+$$
+A=\begin{pmatrix}\Sexpr{a} & \Sexpr{b}\\ \Sexpr{cc} & \Sexpr{d}\end{pmatrix}.
+$$
+Which of the following matrices is the inverse $A^{-1}$?
+\begin{answerlist}
+  \item $\displaystyle\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{d} & \Sexpr{-b}\\ \Sexpr{-cc} & \Sexpr{a}\end{pmatrix}$
+  \item $\displaystyle\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{a} & \Sexpr{-b}\\ \Sexpr{-cc} & \Sexpr{d}\end{pmatrix}$
+  \item $\displaystyle\begin{pmatrix}\Sexpr{d} & \Sexpr{-b}\\ \Sexpr{-cc} & \Sexpr{a}\end{pmatrix}$
+  \item $\displaystyle\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{d} & \Sexpr{-cc}\\ \Sexpr{-b} & \Sexpr{a}\end{pmatrix}$
+\end{answerlist}
+\end{question}
+
+\begin{solution}
+\textbf{Step 1 (determinant):} Main diagonal product minus off-diagonal product:
+$$
+\det(A)=\Sexpr{a}\cdot\Sexpr{d}-\Sexpr{b}\cdot\Sexpr{cc}=\Sexpr{a*d}-\Sexpr{b*cc}=\Sexpr{dt}.
+$$
+Since $\det(A)\neq 0$, $A$ is nonsingular, so the inverse exists.
+
+\textbf{Step 2 (formula):} We swap the two main diagonal entries, reverse the signs of the two off-diagonal entries, and divide all entries by the determinant:
+$$
+A^{-1}=\frac{1}{\det(A)}\begin{pmatrix}d & -b\\ -c & a\end{pmatrix}
+=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{d} & \Sexpr{-b}\\ \Sexpr{-cc} & \Sexpr{a}\end{pmatrix}.
+$$
+
+\textbf{Step 3 (check):} The product with $A$ must give the identity matrix:
+\begin{align*}
+AA^{-1}
+&=\begin{pmatrix}\Sexpr{a} & \Sexpr{b}\\ \Sexpr{cc} & \Sexpr{d}\end{pmatrix}\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{d} & \Sexpr{-b}\\ \Sexpr{-cc} & \Sexpr{a}\end{pmatrix}\\[1ex]
+&=\frac{1}{\Sexpr{dt}}\begin{pmatrix}
+\Sexpr{a}\cdot\Sexpr{d}+\Sexpr{b}\cdot(\Sexpr{-cc}) & \Sexpr{a}\cdot(\Sexpr{-b})+\Sexpr{b}\cdot\Sexpr{a}\\
+\Sexpr{cc}\cdot\Sexpr{d}+\Sexpr{d}\cdot(\Sexpr{-cc}) & \Sexpr{cc}\cdot(\Sexpr{-b})+\Sexpr{d}\cdot\Sexpr{a}
+\end{pmatrix}\\[1ex]
+&=\frac{1}{\Sexpr{dt}}\begin{pmatrix}\Sexpr{dt} & \Sexpr{0}\\ \Sexpr{0} & \Sexpr{dt}\end{pmatrix}
+=\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}=I_2.
+\end{align*}
+\begin{answerlist}
+  \item True.
+  \item False. The signs of the off-diagonal entries are reversed, but the two main diagonal entries were not swapped.
+  \item False. This matrix is not divided by the determinant $\det(A)=\Sexpr{dt}$. Multiplying it with $A$ gives $\Sexpr{dt}\,I_2$ instead of $I_2$.
+  \item False. Here, the two off-diagonal entries were also swapped. This is the inverse of the transpose $A^{\top}$, not of $A$.
+\end{answerlist}
+\end{solution}
+
+\exname{Inverse of a (2 x 2) Matrix}
+\extype{schoice}
+\exsolution{1000}
+\exshuffle{4}

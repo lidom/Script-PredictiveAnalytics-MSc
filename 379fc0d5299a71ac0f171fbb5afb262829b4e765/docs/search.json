@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Predictive Analytics",
     "section": "",
-    "text": "Organization of the Course\nTimetable\n\n\n\n\nDay\nTime\nLecture Hall\n\n\n\nThu.\n8:30-10:00\nNB 301\n\n\nThu.\n12:00-13:30\nGH\n\n\n\n\n\nLecture Material\n\n\n\nScript: This online script.\n\neWhiteboard: The annotated eWhiteboard from the lectures.\n\nExercise sheets: At the end of each chapter, with and without solutions.\n\n\nLiterature\nThe script is self-contained. To prepare well for the exam, it’s a good idea to work with this script.\n\n\n\nInformation on the Exam\n\n\n\nFormat: Written exam (90 minutes).\n\nExercises: Each chapter ends with exercises and solutions. They are your main resource for preparing for the exam, since the exam builds on them. Nevertheless, you should also read the script, particularly if you aim for a top grade: the exercises cannot cover every concept and every connection between concepts.\n\nExam dates:\n\nThursday, February 11, 2027\nThursday, April 8, 2027",
+    "text": "Organization of the Course\nTimetable\n\n\n\n\nDay\nTime\nLecture Hall\n\n\n\nThu.\n8:30-10:00\nNB 301\n\n\nThu.\n12:00-13:30\nGH\n\n\n\n\n\nLecture Material\n\n\n\nScript: This online script.\n\neWhiteboard: The annotated eWhiteboard from the lectures.\n\nExercise sheets: At the end of each chapter, with and without solutions.\n\n\nLiterature\nThe script is self-contained. To prepare well for the exam, it’s a good idea to work with this script.\n\n\n\nInformation on the Exam\n\n\n\nFormat: Written exam (90 minutes).\n\nExercises: Each chapter contains blue boxes (examples and exercises) and ends with an exercise sheet. These are your main resource for exam preparation, since the exam builds on them. However, you should also read the script, especially if you aim for a top grade: the exercises cannot cover every concept or every connection between concepts.\n\nExam dates:\n\nThursday, February 11, 2027\nThursday, April 8, 2027",
     "crumbs": [
       "Organization of the Course"
     ]
@@ -212,11 +212,11 @@
   {
     "objectID": "03-Matrix-Algebra.html#exercises",
     "href": "03-Matrix-Algebra.html#exercises",
-    "title": "3  Matrix Algebra",
-    "section": "\n3.7 Exercises",
-    "text": "3.7 Exercises\n\nExercises for Chapter 3\nExercises for Chapter 3 with Solutions",
+    "title": "4  Interlude: Matrix Algebra",
+    "section": "\n4.6 Exercises",
+    "text": "4.6 Exercises\nThe exercises are based on the examples in this chapter, in particular on the running example. They are your main resource for preparing for the exam. About half of them are single-choice questions, as in the exam. All of them can be solved without a computer. However, reading the script remains advisable, particularly if you aim for a top grade: the exercises cannot cover every concept and every connection between them.\n\nExercises for Chapter 4\nExercises for Chapter 4 with Solutions",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Matrix Algebra</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Interlude: Matrix Algebra</span>"
     ]
   },
   {

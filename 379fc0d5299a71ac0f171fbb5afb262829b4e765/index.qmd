@@ -51,7 +51,7 @@ Further textbooks I can recommend:
 
 ::: {.spaced-list}
 * **Format:** Written exam (90 minutes).
-* **Exercises:** Each chapter ends with exercises and solutions. They are your main resource for preparing for the exam, since the exam builds on them. Nevertheless, you should also read the script, particularly if you aim for a top grade: the exercises cannot cover every concept and every connection between concepts.
+* **Exercises:** Each chapter contains blue boxes (examples and exercises) and ends with an exercise sheet. These are your main resource for exam preparation, since the exam builds on them. However, you should also read the script, especially if you aim for a top grade: the exercises cannot cover every concept or every connection between concepts.
 * **Exam dates:**
   * Thursday, February 11, 2027
   * Thursday, April 8, 2027
