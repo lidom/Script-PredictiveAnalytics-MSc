@@ -31,7 +31,7 @@ Store $i$ & Sales $Y_i$ & Advertising $X_{i2}$\\\hline
 4 & $\Sexpr{Y[4]}$ & $\Sexpr{x[4]}$
 \end{tabular}
 \end{center}
-We use the regression model $Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i$, $i=1,\dots,4$, which reads $Y=X\beta+\varepsilon$ in matrix notation. Solve the following tasks by hand.
+We use the regression model $Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i$, $i=1,\dots,4$, which reads $Y=X\beta+\varepsilon$ in matrix notation. The data matrix $X$ includes the intercept: its first column is the constant column vector of $1$s. Solve the following tasks by hand.
 \begin{enumerate}
   \item Write down the outcome vector $Y$, the data matrix $X$, its transpose $X^{\top}$, and the predictor vector $X_3$ of store~3. State the dimension of each of them.
   \item Compute the matrix $X^{\top}X$ and the vector $X^{\top}Y$.

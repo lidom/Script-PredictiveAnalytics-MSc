@@ -1783,6 +1783,31 @@ Example: Running Example (Part 5) – <span class="math inline">\(X\)</span> Has
 <p><strong>Inverse:</strong> The <strong>inverse</strong> <span class="math inline">\(A^{-1}\)</span> of a square <span class="math inline">\((K \times K)\)</span> matrix <span class="math inline">\(A\)</span> is defined by the property <span class="math display">\[
 A A^{-1} = A^{-1} A = I_K.
 \]</span> That is, multiplying <span class="math inline">\(A\)</span> with its inverse from the left or from the right gives the identity matrix.</p>
+<p>For square matrices, one of the two products is enough: if <span class="math inline">\(AA^{-1}=I_K,\)</span> then also <span class="math inline">\(A^{-1}A=I_K\)</span> (and vice versa). So, to check whether a matrix is the inverse of <span class="math inline">\(A,\)</span> it is enough to compute one of the two products.</p>
+<!--
+::: {.callout-tip collapse="true"}
+## 🤓 Nerd's Box: Why One Product Is Enough
+
+Let $A$ and $B$ be square $(K\times K)$ matrices with $AB=I_K.$ The determinant of a product is the product of the determinants, so
+$$
+\det(A)\det(B)=\det(AB)=\det(I_K)=1.
+$$
+Thus, $\det(A)\neq 0,$ i.e., $A$ is nonsingular and the inverse $A^{-1}$ exists. Multiplying $AB=I_K$ from the left by $A^{-1}$ gives
+\begin{align*}
+A^{-1}AB&=A^{-1}I_K\\[1ex]
+I_KB&=A^{-1}\\[1ex]
+B&=A^{-1}.
+\end{align*}
+Hence, also
+$$
+BA=A^{-1}A=I_K.
+$$
+This only works for square matrices. For instance, for the $(1\times 2)$ matrix $A=(1\;\;0)$ and the $(2\times 1)$ matrix $B=\begin{pmatrix}1\\0\end{pmatrix},$ we have
+$$
+AB=1=I_1,\quad\text{but}\quad BA=\begin{pmatrix}1&0\\0&0\end{pmatrix}\neq I_2.
+$$
+:::
+-->
 <p>The <strong>inverse exists</strong> if and only if <span class="math inline">\(A\)</span> is <strong>nonsingular</strong>, i.e., if <span class="math inline">\(\det(A) \neq 0.\)</span> Therefore, a nonsingular matrix is also called an <strong>invertible matrix</strong> (see the overview at the end of the previous subsection). Only square matrices can be inverted.</p>
 <p>The inverse plays the role of division for matrices: for a nonzero number <span class="math inline">\(a,\)</span> we have <span class="math inline">\(a\cdot a^{-1}=a\cdot\frac{1}{a}=1;\)</span> for a nonsingular matrix <span class="math inline">\(A,\)</span> we have <span class="math inline">\(AA^{-1}=I.\)</span> However, there is no “fraction” <span class="math inline">\(\frac{B}{A}\)</span> for matrices, since <span class="math inline">\(A^{-1}B\)</span> and <span class="math inline">\(BA^{-1}\)</span> are in general different.</p>
 <p>For <span class="math inline">\((2 \times 2)\)</span> matrices <span class="math display">\[

@@ -1460,6 +1460,33 @@ A A^{-1} = A^{-1} A = I_K.
 $$
 That is, multiplying $A$ with its inverse from the left or from the right gives the identity matrix.
 
+For square matrices, one of the two products is enough: if $AA^{-1}=I_K,$ then also $A^{-1}A=I_K$ (and vice versa). So, to check whether a matrix is the inverse of $A,$ it is enough to compute one of the two products.
+
+<!--
+::: {.callout-tip collapse="true"}
+## 🤓 Nerd's Box: Why One Product Is Enough
+
+Let $A$ and $B$ be square $(K\times K)$ matrices with $AB=I_K.$ The determinant of a product is the product of the determinants, so
+$$
+\det(A)\det(B)=\det(AB)=\det(I_K)=1.
+$$
+Thus, $\det(A)\neq 0,$ i.e., $A$ is nonsingular and the inverse $A^{-1}$ exists. Multiplying $AB=I_K$ from the left by $A^{-1}$ gives
+\begin{align*}
+A^{-1}AB&=A^{-1}I_K\\[1ex]
+I_KB&=A^{-1}\\[1ex]
+B&=A^{-1}.
+\end{align*}
+Hence, also
+$$
+BA=A^{-1}A=I_K.
+$$
+This only works for square matrices. For instance, for the $(1\times 2)$ matrix $A=(1\;\;0)$ and the $(2\times 1)$ matrix $B=\begin{pmatrix}1\\0\end{pmatrix},$ we have
+$$
+AB=1=I_1,\quad\text{but}\quad BA=\begin{pmatrix}1&0\\0&0\end{pmatrix}\neq I_2.
+$$
+:::
+-->
+
 The **inverse exists** if and only if $A$ is **nonsingular**, i.e., if $\det(A) \neq 0.$ Therefore, a nonsingular matrix is also called an **invertible matrix** (see the overview at the end of the previous subsection). Only square matrices can be inverted.
 
 The inverse plays the role of division for matrices: for a nonzero number $a,$ we have $a\cdot a^{-1}=a\cdot\frac{1}{a}=1;$ for a nonsingular matrix $A,$ we have $AA^{-1}=I.$ However, there is no "fraction" $\frac{B}{A}$ for matrices, since $A^{-1}B$ and $BA^{-1}$ are in general different.
