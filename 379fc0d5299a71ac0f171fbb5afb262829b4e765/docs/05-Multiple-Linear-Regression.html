@@ -255,22 +255,21 @@ window.Quarto = {
   <li><a href="#sec-R2" id="toc-sec-R2" class="nav-link" data-scroll-target="#sec-R2"><span class="header-section-number">5.3</span> <span class="math inline">\(R^2\)</span> and Adjusted <span class="math inline">\(R^2\)</span></a></li>
   <li><a href="#sec-MLRinterpret" id="toc-sec-MLRinterpret" class="nav-link" data-scroll-target="#sec-MLRinterpret"><span class="header-section-number">5.4</span> Interpreting the Estimated Coefficients</a></li>
   <li>
-<a href="#sec-GMTheorem" id="toc-sec-GMTheorem" class="nav-link" data-scroll-target="#sec-GMTheorem"><span class="header-section-number">5.5</span> Statistical Properties of <span class="math inline">\(\hat\beta\)</span> and the Gauss-Markov Theorem</a>
+<a href="#sec-MeanVarBetaHat" id="toc-sec-MeanVarBetaHat" class="nav-link" data-scroll-target="#sec-MeanVarBetaHat"><span class="header-section-number">5.5</span> Mean and Variance of <span class="math inline">\(\hat\beta\)</span></a>
   <ul class="collapse">
-<li><a href="#linearity" id="toc-linearity" class="nav-link" data-scroll-target="#linearity">Linearity</a></li>
-  <li><a href="#unbiasedness" id="toc-unbiasedness" class="nav-link" data-scroll-target="#unbiasedness">Unbiasedness</a></li>
+<li><a href="#unbiasedness" id="toc-unbiasedness" class="nav-link" data-scroll-target="#unbiasedness">Unbiasedness</a></li>
   <li><a href="#conditional-variance" id="toc-conditional-variance" class="nav-link" data-scroll-target="#conditional-variance">Conditional Variance</a></li>
-  <li><a href="#the-gauss-markov-theorem" id="toc-the-gauss-markov-theorem" class="nav-link" data-scroll-target="#the-gauss-markov-theorem">The Gauss-Markov Theorem</a></li>
   </ul>
 </li>
+  <li><a href="#sec-GMTheorem" id="toc-sec-GMTheorem" class="nav-link" data-scroll-target="#sec-GMTheorem"><span class="header-section-number">5.6</span> The Gauss-Markov Theorem</a></li>
   <li>
-<a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice"><span class="header-section-number">5.6</span> Practice</a>
+<a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice"><span class="header-section-number">5.7</span> Practice</a>
   <ul class="collapse">
-<li><a href="#sec-DummyTrap" id="toc-sec-DummyTrap" class="nav-link" data-scroll-target="#sec-DummyTrap"><span class="header-section-number">5.6.1</span> Binary Dummy Variables and the Dummy-Variable Trap</a></li>
-  <li><a href="#sec-OVB" id="toc-sec-OVB" class="nav-link" data-scroll-target="#sec-OVB"><span class="header-section-number">5.6.2</span> Omitted Variables: When Exogeneity Fails</a></li>
-  <li><a href="#detecting-heteroskedasticity" id="toc-detecting-heteroskedasticity" class="nav-link" data-scroll-target="#detecting-heteroskedasticity"><span class="header-section-number">5.6.3</span> Detecting Heteroskedasticity</a></li>
-  <li><a href="#sec-NonLinearity" id="toc-sec-NonLinearity" class="nav-link" data-scroll-target="#sec-NonLinearity"><span class="header-section-number">5.6.4</span> Checking (Non-)Linearity of the Regression Line</a></li>
-  <li><a href="#behavior-of-the-ols-estimates-for-resampled-data" id="toc-behavior-of-the-ols-estimates-for-resampled-data" class="nav-link" data-scroll-target="#behavior-of-the-ols-estimates-for-resampled-data"><span class="header-section-number">5.6.5</span> Behavior of the OLS Estimates for Resampled Data</a></li>
+<li><a href="#sec-DummyTrap" id="toc-sec-DummyTrap" class="nav-link" data-scroll-target="#sec-DummyTrap"><span class="header-section-number">5.7.1</span> Binary Dummy Variables and the Dummy-Variable Trap</a></li>
+  <li><a href="#sec-OVB" id="toc-sec-OVB" class="nav-link" data-scroll-target="#sec-OVB"><span class="header-section-number">5.7.2</span> Omitted Variables: When Exogeneity Fails</a></li>
+  <li><a href="#detecting-heteroskedasticity" id="toc-detecting-heteroskedasticity" class="nav-link" data-scroll-target="#detecting-heteroskedasticity"><span class="header-section-number">5.7.3</span> Detecting Heteroskedasticity</a></li>
+  <li><a href="#sec-NonLinearity" id="toc-sec-NonLinearity" class="nav-link" data-scroll-target="#sec-NonLinearity"><span class="header-section-number">5.7.4</span> Checking (Non-)Linearity of the Regression Line</a></li>
+  <li><a href="#behavior-of-the-ols-estimates-for-resampled-data" id="toc-behavior-of-the-ols-estimates-for-resampled-data" class="nav-link" data-scroll-target="#behavior-of-the-ols-estimates-for-resampled-data"><span class="header-section-number">5.7.5</span> Behavior of the OLS Estimates for Resampled Data</a></li>
   </ul>
 </li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -482,7 +481,10 @@ Cov(X_{ik},\varepsilon_i)
 </div>
 </div>
 </div>
-<p>Part (iii) of <a href="#thm-ExogImplications" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a> helps us to think about possible violations of the exogeneity assumption. Any logical implication <span class="math inline">\(A\Rightarrow B\)</span> is equivalent to its <strong>contrapositive</strong> <span class="math inline">\(\text{not }B\Rightarrow\text{not }A.\)</span> Thus, <span class="math display">\[
+<section id="when-is-exogeneity-violated" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="when-is-exogeneity-violated">When Is Exogeneity Violated?</h4>
+<p>Part (iii) of <a href="#thm-ExogImplications" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a> helps us to think about potential violations of exogeneity. It states the logical implication <span class="math inline">\(A\Rightarrow B:\)</span> <span class="math display">\[
+\underbrace{E(\varepsilon_i|X_i)=0}_{A} \quad\Rightarrow\quad \underbrace{Cov(X_{ik},\varepsilon_i)=0\;\text{for all}\; k=1,\dots,K}_{B}
+\]</span> Any logical implication <span class="math inline">\(A\Rightarrow B\)</span> is equivalent to its <strong>contrapositive</strong> <span class="math inline">\(\text{not }B\Rightarrow\text{not }A.\)</span> Thus, <span class="math display">\[
 \underbrace{Cov(X_{ik},\varepsilon_i)\neq 0\;\text{for at least one}\; k}_{\text{not } B} \quad\Rightarrow\quad \underbrace{E(\varepsilon_i|X_i)\neq 0}_{\text{not } A}
 \]</span> <strong>In words:</strong> If any predictor is correlated with the error term, then exogeneity is violated.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -495,7 +497,7 @@ Exogeneity Cannot Be Checked Using the Data
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>We never observe the error terms <span class="math inline">\(\varepsilon_1,\dots,\varepsilon_n,\)</span> since the true parameters <span class="math inline">\(\beta\)</span> are unknown. Therefore, we cannot use the data to compute the correlations between the predictors and the error term.</p>
+<p>We never observe the error terms <span class="math inline">\(\varepsilon_1,\dots,\varepsilon_n,\)</span> since the true parameters <span class="math inline">\(\beta\)</span> are unknown. Therefore, we cannot use the data to compute an estimate of the correlations <span class="math inline">\(Cov(X_{ij},\varepsilon_i)\)</span> between the predictors and the error term.</p>
 <p>The residuals <span class="math inline">\(\hat\varepsilon_i=Y_i-X_i^{\top}\hat\beta\)</span> (see <a href="#sec-FittedResid" class="quarto-xref"><span>Section 5.2.2</span></a> below) do not help either: The residuals are <em>always</em> uncorrelated with the predictors, since <span class="math inline">\(\sum_{i=1}^nX_{ik}\hat\varepsilon_i=0\)</span> for all <span class="math inline">\(k=1,\dots,K\)</span> (see <a href="#eq-ResidRestrictions" class="quarto-xref">Equation&nbsp;<span>5.5</span></a> below). This holds by construction of the OLS estimator, <em>no matter</em> whether exogeneity holds or not.</p>
 <p>So, exogeneity is an assumption that we must justify by <strong>arguments</strong>, i.e., by our knowledge about how the data were generated. Remember that the error term <span class="math inline">\(\varepsilon_i\)</span> contains <em>all</em> factors that affect <span class="math inline">\(Y_i\)</span> but are not included as predictors in the model. Thus, ask yourself:</p>
 <p><em>Is there an omitted factor that affects <span class="math inline">\(Y_i\)</span> and that is plausibly correlated with one of the predictors?</em></p>
@@ -536,16 +538,16 @@ Cov(\text{Advertising}_i,\varepsilon_i)&gt;0
 E(\varepsilon_i|\text{Advertising}_i)\neq 0,
 \]</span> and the exogeneity assumption is violated.</p>
 <p><strong>Consequence:</strong> The slope <span class="math inline">\(\hat\beta_2\)</span> attributes the sales advantage of good locations to advertising. Thus, <span class="math inline">\(\hat\beta_2\)</span> overstates the effect of advertising.</p>
-<p><strong>Solution:</strong> Include the omitted factor as an additional predictor, e.g., a dummy variable for city-center stores. In <a href="#sec-OVB" class="quarto-xref"><span>Section 5.6.2</span></a>, we see this problem in real data.</p>
+<p><strong>Solution:</strong> Include the omitted factor as an additional predictor, e.g., a dummy variable for city-center stores. In <a href="#sec-OVB" class="quarto-xref"><span>Section 5.7.2</span></a>, we see this problem in real data.</p>
 </div>
 </div>
-</section><section id="assumption-3-rank-condition-no-perfect-multicollinearity" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="assumption-3-rank-condition-no-perfect-multicollinearity">Assumption 3: Rank Condition (No Perfect Multicollinearity)</h3>
+</section></section><section id="assumption-3-rank-condition-no-perfect-multicollinearity" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="assumption-3-rank-condition-no-perfect-multicollinearity">Assumption 3: Rank Condition (No Perfect Multicollinearity)</h3>
 <p><span class="math display">\[
 \operatorname{rank}(X)=K
 \]</span> Since <span class="math inline">\(X\)</span> is random, we require this to hold with probability one, i.e., <span class="math inline">\(P\big(\operatorname{rank}(X)=K\big)=1.\)</span></p>
 <p><strong>In words:</strong> No predictor variable (no column of <span class="math inline">\(X\)</span>) is a linear combination of the other predictor variables (see <a href="03-Matrix-Algebra.html#sec-MArank" class="quarto-xref"><span>Section 4.3</span></a>).</p>
 <p><strong>Note:</strong> Since <span class="math inline">\(\operatorname{rank}(X)\leq \min\{n,K\},\)</span> the rank condition requires at least as many observations as coefficients, <span class="math inline">\(n\geq K.\)</span></p>
-<p>If the rank condition is violated, we cannot disentangle the individual effects of the predictors on <span class="math inline">\(Y.\)</span> For instance, in the example with advertising expenses in Euro <em>and</em> in US-Dollar in <a href="03-Matrix-Algebra.html#sec-MArank" class="quarto-xref"><span>Section 4.3</span></a>, it is impossible to tell whether sales react to the Euro or to the US-Dollar column. Therefore, the rank condition is also needed for identification. Its most common violation in practice is the <strong>dummy variable trap</strong> (see <a href="#sec-DummyTrap" class="quarto-xref"><span>Section 5.6.1</span></a>).</p>
+<p>If the rank condition is violated, we cannot disentangle the individual effects of the predictors on <span class="math inline">\(Y.\)</span> For instance, in the example with advertising expenses in Euro <em>and</em> in US-Dollar in <a href="03-Matrix-Algebra.html#sec-MArank" class="quarto-xref"><span>Section 4.3</span></a>, it is impossible to tell whether sales react to the Euro or to the US-Dollar column. Therefore, the rank condition is also needed for identification. Its most common violation in practice is the <strong>dummy variable trap</strong> (see <a href="#sec-DummyTrap" class="quarto-xref"><span>Section 5.7.1</span></a>).</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -991,7 +993,7 @@ Figure&nbsp;5.3: Simulated data of 20 stores (points), the OLS regression plane 
 </section><section id="from-lines-to-curves" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="from-lines-to-curves">From Lines to Curves</h4>
 <p>The second predictor can also be a transformation of the first one, for instance, <span class="math inline">\(X_{i3}:=X_{i2}^2.\)</span> Then the OLS fit <span class="math display">\[
 \hat{Y}_i=\hat\beta_1+\hat\beta_2X_{i2}+\hat\beta_3X_{i2}^2
-\]</span> is a <em>parabola</em> in <span class="math inline">\(X_{i2}.\)</span> This is called a <strong>polynomial regression</strong> (here of degree 2). It can easily be generalized to higher degrees by adding further predictors <span class="math inline">\(X_{i2}^3,X_{i2}^4,\dots\)</span>. In all cases, the model is still <em>linear in the parameters</em> <span class="math inline">\(\beta_1,\beta_2,\dots,\)</span> but it can fit non-linear relationships. <a href="#fig-OLScurve" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> shows this for simulated data of 20 stores with diminishing returns to advertising: Each additional 1000 Euro of advertising increases the sales by less and less. We apply polynomial regression to real data in <a href="#sec-NonLinearity" class="quarto-xref"><span>Section 5.6.4</span></a>.</p>
+\]</span> is a <em>parabola</em> in <span class="math inline">\(X_{i2}.\)</span> This is called a <strong>polynomial regression</strong> (here of degree 2). It can easily be generalized to higher degrees by adding further predictors <span class="math inline">\(X_{i2}^3,X_{i2}^4,\dots\)</span>. In all cases, the model is still <em>linear in the parameters</em> <span class="math inline">\(\beta_1,\beta_2,\dots,\)</span> but it can fit non-linear relationships. <a href="#fig-OLScurve" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> shows this for simulated data of 20 stores with diminishing returns to advertising: Each additional 1000 Euro of advertising increases the sales by less and less. We apply polynomial regression to real data in <a href="#sec-NonLinearity" class="quarto-xref"><span>Section 5.7.4</span></a>.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-OLScurve" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -1457,10 +1459,14 @@ m(x_2,\dots,x_K)
 &amp;=E(Y_i|X_{i2}=x_2,\dots,X_{iK}=x_K)\\[2ex]
 &amp;=\beta_1+\beta_2x_2+\dots+\beta_Kx_K.
 \end{align*}
-\]</span> That is, the predicted value <span class="math inline">\(\hat{m}(x_2,\dots,x_K)\)</span> estimates the <strong>average</strong> of <span class="math inline">\(Y_i\)</span> among all observations with the predictor values <span class="math inline">\(x_2,\dots,x_K.\)</span> This is why changes of the predicted value are interpreted as changes of <span class="math inline">\(Y_i\)</span> <strong>on average</strong>.</p>
+\]</span> That is, the predicted value <span class="math display">\[
+\hat{m}(x_2,\dots,x_K)
+\]</span> estimates the <strong>mean</strong> of <span class="math inline">\(Y_i\)</span> given the predictor values <span class="math inline">\(X_{i2}=x_2,\dots,X_{iK}=x_K.\)</span> This is why changes of the predicted value are interpreted as changes of <span class="math inline">\(Y_i\)</span> <strong>on average</strong>.</p>
 <p>The key question is: <em>How does the predicted value change if we change one predictor and hold all other predictors fixed</em> (<em>ceteris paribus</em>)? The natural tool for answering this question is the partial derivative.</p>
-<p><strong>Partial Derivative:</strong> The <strong>partial derivative</strong> <span class="math inline">\(\partial\hat{m}/\partial x_k\)</span> is the derivative of <span class="math inline">\(\hat{m}\)</span> with respect to <span class="math inline">\(x_k,\)</span> treating all other predictor values as constants. It measures the rate of change of the predicted value when <span class="math inline">\(x_k\)</span> increases slightly, ceteris paribus.</p>
-<section id="case-1-constant-effects" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="case-1-constant-effects">Case 1: Constant Effects</h4>
+<p><strong>Partial Derivative:</strong> The <strong>partial derivative</strong> <span class="math display">\[
+\frac{\partial\hat{m}(x_2,\dots,x_K)}{\partial x_2}
+\]</span> is the derivative of <span class="math inline">\(\hat{m}\)</span> with respect to <span class="math inline">\(x_k,\)</span> treating all other predictor values as constants. It measures the rate of change of the predicted value <span class="math inline">\(\hat{m}(x_2,\dots,x_K)\)</span> when <span class="math inline">\(x_k\)</span> increases slightly, ceteris paribus (=keeping everything else constant).</p>
+<section id="constant-effects" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="constant-effects">Constant Effects</h4>
 <p>If each predictor enters the model only once, the partial derivative is simply the coefficient: <span class="math display">\[
 \begin{align*}
 \frac{\partial\hat{m}(x_2,\dots,x_K)}{\partial x_2}
@@ -1476,12 +1482,14 @@ m(x_2,\dots,x_K)
 \]</span> since all other terms cancel.</p>
 <p><strong>Interpretation:</strong> If <span class="math inline">\(X_{i2}\)</span> increases by one unit, the predicted value of <span class="math inline">\(Y_i\)</span> changes by <span class="math inline">\(\hat\beta_2\)</span> units, i.e., <span class="math inline">\(Y_i\)</span> changes on average by <span class="math inline">\(\hat\beta_2\)</span> units, <strong>holding all other predictors fixed</strong>. The same holds for every slope coefficient <span class="math inline">\(\hat\beta_k,\)</span> <span class="math inline">\(k=2,\dots,K.\)</span></p>
 <p>The intercept <span class="math inline">\(\hat\beta_1=\hat{m}(0,\dots,0)\)</span> is the predicted value if all predictors are zero. Often, this is not a meaningful scenario, and then <span class="math inline">\(\hat\beta_1\)</span> is not interpreted on its own.</p>
-</section><section id="case-2-effects-that-depend-on-the-level-polynomial-regression" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="case-2-effects-that-depend-on-the-level-polynomial-regression">Case 2: Effects That Depend on the Level (Polynomial Regression)</h4>
+</section><section id="polynomial-regression-effects-that-depend-on-the-level" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="polynomial-regression-effects-that-depend-on-the-level">Polynomial Regression: Effects That Depend on the Level</h4>
 <p>In a polynomial regression, the predictor <span class="math inline">\(x_2\)</span> enters the model twice, since the second predictor is <span class="math inline">\(x_3=x_2^2:\)</span> <span class="math display">\[
 \hat{m}(x_2)=\hat\beta_1+\hat\beta_2x_2+\hat\beta_3x_2^2.
 \]</span> Now, we cannot change <span class="math inline">\(x_2\)</span> while holding <span class="math inline">\(x_3=x_2^2\)</span> fixed. So, <span class="math inline">\(\hat\beta_2\)</span> alone has no meaningful interpretation. Instead, the partial derivative gives <span class="math display">\[
 \frac{\partial\hat{m}(x_2)}{\partial x_2}=\hat\beta_2+2\hat\beta_3x_2.
 \]</span> This effect is <em>not</em> constant: it depends on the level of <span class="math inline">\(x_2.\)</span></p>
+<p><strong>Interpretation:</strong> If <span class="math inline">\(X_{i2}\)</span> increases by one unit from the level <span class="math inline">\(X_{i2}=x_2,\)</span> the predicted value of <span class="math inline">\(Y_i\)</span> changes by about <span class="math inline">\(\hat\beta_2+2\hat\beta_3x_2\)</span> units, i.e., <span class="math inline">\(Y_i\)</span> changes on average by about <span class="math inline">\(\hat\beta_2+2\hat\beta_3x_2\)</span> units.</p>
+<p>The word “about” is needed here, since the derivative describes a <em>small</em> change of <span class="math inline">\(x_2.\)</span> For a change by one whole unit, it is an approximation.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1503,14 +1511,18 @@ x_2=8:&amp;\quad 8-0.7\cdot 8=2.4
 \end{align*}
 \]</span></p>
 <p><strong>Interpretation:</strong> For a store that spends 2000 Euro on advertising, an additional 1000 Euro increases the sales on average by about <span class="math inline">\(6.6\cdot 1000=6600\)</span> Euro. For a store that already spends 8000 Euro, the increase is only about 2400 Euro. This is called <strong>diminishing returns</strong>.</p>
-<p>The word “about” is needed here, since the derivative describes a <em>small</em> change of <span class="math inline">\(x_2.\)</span> For a change by one whole unit, it is an approximation.</p>
 </div>
 </div>
 </section><section id="binary-dummy-variables" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="binary-dummy-variables">Binary Dummy Variables</h4>
-<p><strong>Binary Dummy Variable:</strong> A predictor <span class="math inline">\(D_i\)</span> that takes only the values <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> is called a <strong>binary dummy variable</strong>. It indicates whether observation <span class="math inline">\(i\)</span> belongs to a certain group (<span class="math inline">\(D_i=1\)</span>) or not (<span class="math inline">\(D_i=0\)</span>), e.g., whether a store is located in the city center or not.</p>
-<p>A dummy variable cannot change by a small amount; it can only switch from <span class="math inline">\(0\)</span> to <span class="math inline">\(1.\)</span> So, instead of a derivative, we compute the difference. Let the last predictor be a dummy variable, <span class="math inline">\(x_K=d.\)</span> Then <span class="math display">\[
+<p><strong>Binary Dummy Variable:</strong> A predictor <span class="math inline">\(D_i\)</span> that takes only the values <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> is called a <strong>binary dummy variable</strong>. It indicates whether observation <span class="math inline">\(i\)</span> belongs to a certain group (<span class="math inline">\(D_i=1\)</span>) or not (<span class="math inline">\(D_i=0\)</span>), e.g., whether a store is located in the city center or not: <span class="math display">\[
 \begin{align*}
-&amp;\hat{m}(x_2,\dots,x_{K-1},1)-\hat{m}(x_2,\dots,x_{K-1},0)\\[2ex]
+D_i&amp;=1\quad\text{store $i$ is located in the city center}\\[2ex]
+D_i&amp;=0\quad\text{store $i$ is not located in the city center.}
+\end{align*}
+\]</span></p>
+<p>A dummy variable cannot change by a small amount; it can only switch from <span class="math inline">\(0\)</span> to <span class="math inline">\(1.\)</span> So, instead of a derivative, we compute the difference. Let the last predictor <span class="math inline">\(x_K\)</span> be a dummy variable. Then <span class="math display">\[
+\begin{align*}
+&amp;\hat{m}(x_2,\dots,x_{K-1},x_K=1)-\hat{m}(x_2,\dots,x_{K-1},x_K=0)\\[2ex]
 &amp;=\hat\beta_K\cdot 1-\hat\beta_K\cdot 0\\[2ex]
 &amp;=\hat\beta_K,
 \end{align*}
@@ -1535,7 +1547,11 @@ Example: Interpreting a Multiple Regression for Store Sales
 </ul>
 </div>
 <p>The estimated regression function is <span class="math display">\[
-\hat{Y}_i=20+3\,X_{i2}-1.5\,X_{i3}+4\,X_{i4}.
+\begin{align*}
+\hat{Y}_i
+&amp;=\hat\beta_1+\hat\beta_2X_{i2}+\hat\beta_3X_{i3}+\hat\beta_4X_{i4}\\[2ex]
+&amp;=20+3\,X_{i2}-1.5\,X_{i3}+4\,X_{i4}.
+\end{align*}
 \]</span></p>
 <p><strong>Interpretation of the coefficients:</strong></p>
 <div class="spaced-list">
@@ -1599,21 +1615,65 @@ Example: Interpreting a Multiple Regression for Store Sales
 </div>
 </div>
 </div>
+</section><section id="interaction-effects" class="level4 unnumbered"><h4 class="unnumbered anchored" data-anchor-id="interaction-effects">Interaction Effects</h4>
+<p>In the models above, the effect of a predictor <span class="math inline">\(x_2\)</span> is the same in both groups of a dummy variable. For instance, in the store-sales example, an additional 1000 Euro of advertising increases the sales on average by <span class="math inline">\(3000\)</span> Euro, no matter whether a store is located in the city center or not. If we expect the effect of <span class="math inline">\(x_2\)</span> to differ between the two groups, we add an interaction term.</p>
+<p><strong>Interaction Term:</strong> The product <span class="math inline">\(X_{i2}D_i\)</span> of a predictor <span class="math inline">\(X_{i2}\)</span> and a binary dummy variable <span class="math inline">\(D_i\)</span> is called an <strong>interaction term</strong>.</p>
+<p>With an interaction term, the estimated regression function is <span class="math display">\[
+\hat{m}(x_2,d)=\hat\beta_1+\hat\beta_2x_2+\hat\beta_3d+\hat\beta_4x_2d,
+\]</span> where <span class="math inline">\(d\in\{0,1\}\)</span> denotes the value of the dummy variable. Now, <span class="math inline">\(x_2\)</span> enters the model twice. The partial derivative gives <span class="math display">\[
+\begin{align*}
+\frac{\partial\hat{m}(x_2,d)}{\partial x_2}
+&amp;=\hat\beta_2+\hat\beta_4d\\[2ex]
+&amp;=\begin{cases}\hat\beta_2&amp;\text{if } d=0\\ \hat\beta_2+\hat\beta_4&amp;\text{if } d=1.\end{cases}
+\end{align*}
+\]</span></p>
+<p><strong>Interpretation:</strong> If <span class="math inline">\(X_{i2}\)</span> increases by one unit, <span class="math inline">\(Y_i\)</span> changes on average by <span class="math inline">\(\hat\beta_2\)</span> units in the reference group (<span class="math inline">\(D_i=0\)</span>) and by <span class="math inline">\(\hat\beta_2+\hat\beta_4\)</span> units in the group with <span class="math inline">\(D_i=1.\)</span> Thus, <span class="math inline">\(\hat\beta_4\)</span> is the <em>difference</em> between the effects of <span class="math inline">\(X_{i2}\)</span> in the two groups.</p>
+<p>Likewise, the difference between the two groups now depends on the level of <span class="math inline">\(x_2:\)</span> <span class="math display">\[
+\begin{align*}
+&amp;\hat{m}(x_2,d=1)-\hat{m}(x_2,d=0)\\[2ex]
+&amp;=(\hat\beta_3\cdot 1+\hat\beta_4x_2\cdot 1)-(\hat\beta_3\cdot 0+\hat\beta_4x_2\cdot 0)\\[2ex]
+&amp;=\hat\beta_3+\hat\beta_4x_2.
+\end{align*}
+\]</span> So, <span class="math inline">\(\hat\beta_3\)</span> alone is only the group difference at <span class="math inline">\(x_2=0.\)</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example: Does Advertising Work Better in the City Center?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose the estimated regression of the sales <span class="math inline">\(Y_i\)</span> (in 1000 Euro) on the advertising expenses <span class="math inline">\(X_{i2}\)</span> (in 1000 Euro), the city-center dummy <span class="math inline">\(D_i,\)</span> and their interaction is <span class="math display">\[
+\hat{m}(x_2,d)=15+2\,x_2+3\,d+1.5\,x_2d.
+\]</span> The partial derivative is <span class="math display">\[
+\frac{\partial\hat{m}(x_2,d)}{\partial x_2}=2+1.5\,d.
+\]</span> So, the effect of advertising depends on the location: <span class="math display">\[
+\begin{align*}
+d=0:&amp;\quad 2+1.5\cdot 0=2\\[2ex]
+d=1:&amp;\quad 2+1.5\cdot 1=3.5
+\end{align*}
+\]</span></p>
+<p><strong>Interpretation:</strong> For a store outside the city center, an additional 1000 Euro of advertising increases the sales on average by <span class="math inline">\(2\cdot 1000=2000\)</span> Euro. For a store in the city center, the increase is <span class="math inline">\(3.5\cdot 1000=3500\)</span> Euro, i.e., <span class="math inline">\(\hat\beta_4\cdot 1000=1500\)</span> Euro more.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-When Does the Ceteris Paribus Interpretation Hold?
+When Is the Ceteris Paribus Interpretation Meaningful?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The estimated coefficients always describe how the <em>predicted</em> values change. However, they describe how <span class="math inline">\(Y_i\)</span> would change on average if we changed a predictor <em>only under exogeneity</em>, since only then does <span class="math inline">\(\hat\beta_k\)</span> estimate the parameter <span class="math inline">\(\beta_k\)</span> of the linear model. If an important factor is omitted, the coefficient of a correlated predictor mixes its own effect with the effect of the omitted factor (see the example “Exogeneity Violated – Advertising and Store Location” in <a href="#sec-LinModAssumptions" class="quarto-xref"><span>Section 5.1</span></a>, and <a href="#sec-OVB" class="quarto-xref"><span>Section 5.6.2</span></a>).</p>
+<p>The estimated coefficients <span class="math inline">\(\hat\beta_k\)</span> describe how the <em>predicted</em> value <span class="math inline">\(\hat{m}(x_2,\dots,x_K)\)</span> changes if one predictor value <span class="math inline">\(x_k\)</span> changes. However, interpreting these changes as average changes of <span class="math inline">\(Y_i\)</span> is meaningful only <strong>under exogeneity</strong>, since only then does <span class="math inline">\(\hat\beta_k\)</span> actually estimate the parameter <span class="math inline">\(\beta_k\)</span> of the linear model. If, for instance, an important factor is omitted, the coefficient of a correlated predictor mixes its own effect with the effect of the omitted factor (see the example “Exogeneity Violated – Advertising and Store Location” in <a href="#sec-LinModAssumptions" class="quarto-xref"><span>Section 5.1</span></a>, and <a href="#sec-OVB" class="quarto-xref"><span>Section 5.7.2</span></a>).</p>
 </div>
 </div>
-</section></section><section id="sec-GMTheorem" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="sec-GMTheorem">
-<span class="header-section-number">5.5</span> Statistical Properties of <span class="math inline">\(\hat\beta\)</span> and the Gauss-Markov Theorem</h2>
+</section></section><section id="sec-MeanVarBetaHat" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="sec-MeanVarBetaHat">
+<span class="header-section-number">5.5</span> Mean and Variance of <span class="math inline">\(\hat\beta\)</span>
+</h2>
 <p>The OLS estimator <span class="math inline">\(\hat\beta=(X^{\top}X)^{-1}X^{\top}Y\)</span> is a random variable: In a new random sample, we would get a different estimate. In this section, we study its mean and its variance.</p>
 <p><strong>A useful representation:</strong> Plugging the model <span class="math inline">\(Y=X\beta+\varepsilon\)</span> into the formula of <span class="math inline">\(\hat\beta\)</span> gives <span class="math display">\[
 \begin{align*}
@@ -1626,14 +1686,22 @@ When Does the Ceteris Paribus Interpretation Hold?
 \]</span> Thus, <span id="eq-betahatminusbeta"><span class="math display">\[
 \highlight{\hat\beta - \beta = (X^{\top}X)^{-1}X^{\top}\varepsilon}.
 \qquad(5.6)\]</span></span> <strong>In words:</strong> The estimation error <span class="math inline">\(\hat\beta-\beta\)</span> is a weighted sum of the error terms <span class="math inline">\(\varepsilon_1,\dots,\varepsilon_n,\)</span> where the weights depend only on <span class="math inline">\(X.\)</span></p>
-<section id="linearity" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="linearity">Linearity</h3>
-<p><strong>Linear Estimator:</strong> An estimator <span class="math inline">\(\tilde\beta\)</span> of <span class="math inline">\(\beta\)</span> is called <strong>linear</strong> (in <span class="math inline">\(Y\)</span>) if it can be written as <span class="math display">\[
+<!-- 
+### Linearity {-}
+
+**Linear Estimator:** An estimator $\tilde\beta$ of $\beta$ is called **linear** (in $Y$) if it can be written as
+$$
 \tilde\beta=\underset{(K\times n)}{C}\;\underset{(n\times 1)}{Y},
-\]</span> where the matrix <span class="math inline">\(C\)</span> may depend on <span class="math inline">\(X,\)</span> but not on <span class="math inline">\(Y.\)</span></p>
-<p>The OLS estimator is linear, since <span class="math display">\[
+$$
+where the matrix $C$ may depend on $X,$ but not on $Y.$
+
+The OLS estimator is linear, since
+$$
 \hat\beta=\underbrace{(X^{\top}X)^{-1}X^{\top}}_{=C}Y.
-\]</span> <strong>In words:</strong> Each <span class="math inline">\(\hat\beta_k\)</span> is a weighted sum of <span class="math inline">\(Y_1,\dots,Y_n.\)</span></p>
-</section><section id="unbiasedness" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="unbiasedness">Unbiasedness</h3>
+$$
+**In words:** Each $\hat\beta_k$ is a weighted sum of $Y_1,\dots,Y_n.$ 
+-->
+<section id="unbiasedness" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="unbiasedness">Unbiasedness</h3>
 <p>Since <span class="math inline">\(\hat\beta\)</span> depends on the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y,\)</span> we first compute the mean of <span class="math inline">\(\hat\beta\)</span> conditionally on <span class="math inline">\(X.\)</span> Given <span class="math inline">\(X,\)</span> the only randomness in <span class="math inline">\(\hat\beta\)</span> comes from <span class="math inline">\(\varepsilon.\)</span> Using <a href="#eq-betahatminusbeta" class="quarto-xref">Equation&nbsp;<span>5.6</span></a>: <span class="math display">\[
 \begin{align*}
 \operatorname{Bias}(\hat\beta|X)
@@ -1671,7 +1739,7 @@ Var(\hat\beta|X)=\sigma^2(X^{\top}X)^{-1}.
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1680,7 +1748,7 @@ Var(\hat\beta|X)=\sigma^2(X^{\top}X)^{-1}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="def-CondVarMult" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.3 (Conditional Variance of a Multivariate Random Variable)</strong></span> The conditional variance of a multivariate random variable <span class="math inline">\(Z\in\mathbb{R}^K,\)</span> given <span class="math inline">\(X,\)</span> is defined as <span class="math display">\[
@@ -1803,7 +1871,8 @@ X_2                  -1  0.4</code></pre>
 </div>
 </div>
 </div>
-</section><section id="the-gauss-markov-theorem" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="the-gauss-markov-theorem">The Gauss-Markov Theorem</h3>
+</section></section><section id="sec-GMTheorem" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="sec-GMTheorem">
+<span class="header-section-number">5.6</span> The Gauss-Markov Theorem</h2>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1841,64 +1910,6 @@ Note
 <p>then for any other linear and conditionally unbiased estimator <span class="math inline">\(\tilde\beta=CY\)</span> with <span class="math inline">\(E(\tilde{\beta}|X)=\beta,\)</span> we have that <span class="math display">\[
 Var(\tilde{\beta}_k|X) \geq Var(\hat\beta_k | X)\quad\text{for all}\quad k=1,\dots,K.
 \]</span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Example: OLS versus the “Eyeballed” Slope
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Consider again the four stores of the running example. Instead of using OLS, one could simply “eyeball” a line through the data points of the first and the last store, <span class="math inline">\((1,6)\)</span> and <span class="math inline">\((4,15).\)</span> The slope of this eyeballed line, <span class="math display">\[
-\tilde\beta_2=\frac{Y_4-Y_1}{X_{42}-X_{12}}=\frac{Y_4-Y_1}{4-1}=-\frac{1}{3}\,Y_1+0\cdot Y_2+0\cdot Y_3+\frac{1}{3}\,Y_4,
-\]</span> is also an estimator of <span class="math inline">\(\beta_2.\)</span> Let’s compare it with the OLS estimator <span class="math inline">\(\hat\beta_2\)</span> under spherical errors, <span class="math inline">\(Var(\varepsilon|X)=\sigma^2I_4,\)</span> keeping the advertising expenses <span class="math inline">\(X_{i2}=i\)</span> fixed (i.e., conditionally on <span class="math inline">\(X\)</span>).</p>
-<p><strong><span class="math inline">\(\tilde\beta_2\)</span> is linear:</strong> <span class="math inline">\(\tilde\beta_2\)</span> is a weighted sum of <span class="math inline">\(Y_1,\dots,Y_4\)</span> with weights <span class="math inline">\((-1/3,\,0,\,0,\,1/3).\)</span></p>
-<p><strong><span class="math inline">\(\tilde\beta_2\)</span> is unbiased:</strong> Plugging in <span class="math inline">\(Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i\)</span> gives <span class="math display">\[
-\begin{align*}
-\tilde\beta_2
-&amp;=\frac{(\beta_1+4\beta_2+\varepsilon_4)-(\beta_1+1\beta_2+\varepsilon_1)}{3}\\[2ex]
-&amp;=\frac{3\beta_2+\varepsilon_4-\varepsilon_1}{3}\\[2ex]
-&amp;=\beta_2+\frac{\varepsilon_4-\varepsilon_1}{3}.
-\end{align*}
-\]</span> Thus, by exogeneity, <span class="math display">\[
-E(\tilde\beta_2|X)=\beta_2+\frac{E(\varepsilon_4|X)-E(\varepsilon_1|X)}{3}=\beta_2+\frac{0-0}{3}=\beta_2.
-\]</span></p>
-<p><strong>Variances:</strong> Since <span class="math inline">\(\varepsilon_1\)</span> and <span class="math inline">\(\varepsilon_4\)</span> are uncorrelated with variance <span class="math inline">\(\sigma^2,\)</span> <span class="math display">\[
-\begin{align*}
-Var(\tilde\beta_2|X)
-&amp;=\frac{1}{9}\big(Var(\varepsilon_4|X)+Var(\varepsilon_1|X)\big)\\[2ex]
-&amp;=\frac{1}{9}\left(\sigma^2+\sigma^2\right)=\frac{2}{9}\,\sigma^2\approx 0.222\,\sigma^2.
-\end{align*}
-\]</span> For the OLS estimator, <a href="#thm-VarBetaHat" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a> and <span class="math inline">\(\big[(X^{\top}X)^{-1}\big]_{22}=4/20\)</span> (Part 6) give <span class="math display">\[
-Var(\hat\beta_2|X)=\sigma^2\left[(X^{\top}X)^{-1}\right]_{22}=\sigma^2\cdot\frac{4}{20}=0.2\,\sigma^2.
-\]</span> So, as promised by the Gauss-Markov Theorem, <span class="math display">\[
-Var(\tilde\beta_2|X)=0.222\,\sigma^2\;&gt;\;0.2\,\sigma^2=Var(\hat\beta_2|X).
-\]</span> The eyeballed slope uses only the first and the last store and ignores the information in stores 2 and 3. OLS uses all four stores.</p>
-<p><strong>Monte Carlo check</strong> (with <span class="math inline">\(\beta=(2,3)^{\top}\)</span> and <span class="math inline">\(\sigma^2=2\)</span>, so <span class="math inline">\(Var(\tilde\beta_2|X)\approx 0.444\)</span> and <span class="math inline">\(Var(\hat\beta_2|X)=0.4\)</span>):</p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">321</span><span class="op">)</span></span>
-<span><span class="va">B</span>          <span class="op">&lt;-</span> <span class="fl">10000</span>          <span class="co"># Monte Carlo repetitions</span></span>
-<span><span class="va">X_2</span>        <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>  <span class="co"># fixed advertising expenses</span></span>
-<span><span class="va">beta_tilde</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span></span>
-<span><span class="va">beta_hat</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="va">B</span><span class="op">)</span></span>
-<span><span class="kw">for</span><span class="op">(</span><span class="va">b</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="va">B</span><span class="op">)</span><span class="op">{</span></span>
-<span>  <span class="va">Y</span>             <span class="op">&lt;-</span> <span class="fl">2</span> <span class="op">+</span> <span class="fl">3</span> <span class="op">*</span> <span class="va">X_2</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">4</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">beta_tilde</span><span class="op">[</span><span class="va">b</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">Y</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span> <span class="op">-</span> <span class="va">Y</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span></span>
-<span>  <span class="va">beta_hat</span><span class="op">[</span><span class="va">b</span><span class="op">]</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">Y</span> <span class="op">~</span> <span class="va">X_2</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
-<span><span class="op">}</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">beta_tilde</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">beta_hat</span><span class="op">)</span><span class="op">)</span>   <span class="co"># both approx. 3 (unbiased)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 3.003896 2.997990</code></pre>
-</div>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">beta_tilde</span><span class="op">)</span>,  <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">beta_hat</span><span class="op">)</span><span class="op">)</span>    <span class="co"># approx. 0.444 versus 0.4</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.4406417 0.3971834</code></pre>
 </div>
 </div>
 </div>
@@ -1953,10 +1964,10 @@ a^{\top}DD^{\top}a=(D^{\top}a)^{\top}(D^{\top}a)=\tilde{a}^{\top}\tilde{a}=\sum_
 </div>
 </div>
 </div>
-</section></section><section id="practice" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="practice">
-<span class="header-section-number">5.6</span> Practice</h2>
-<section id="sec-DummyTrap" class="level3" data-number="5.6.1"><h3 data-number="5.6.1" class="anchored" data-anchor-id="sec-DummyTrap">
-<span class="header-section-number">5.6.1</span> Binary Dummy Variables and the Dummy-Variable Trap</h3>
+</section><section id="practice" class="level2" data-number="5.7"><h2 data-number="5.7" class="anchored" data-anchor-id="practice">
+<span class="header-section-number">5.7</span> Practice</h2>
+<section id="sec-DummyTrap" class="level3" data-number="5.7.1"><h3 data-number="5.7.1" class="anchored" data-anchor-id="sec-DummyTrap">
+<span class="header-section-number">5.7.1</span> Binary Dummy Variables and the Dummy-Variable Trap</h3>
 <p>In the following, we consider the simple linear regression model <span class="math display">\[
 Y_i = \beta_1 + \beta_2 X_{i2} + \varepsilon_i
 \]</span> that aims to predict hourly wages <span class="math inline">\(Y_i\in\mathbb{R}\)</span> in the year 2008 using gender <span class="math inline">\(X_{i2}\in\{\texttt{male},\texttt{female}\}\)</span> as the only predictor.</p>
@@ -1966,7 +1977,7 @@ X_{i2}\in\{\texttt{male},\texttt{female}\}
 <p>We use data provided in the accompanying materials of Stock and Watson’s <em>Introduction to Econometrics</em> textbook <span class="citation" data-cites="stock2015">(<a href="#ref-stock2015" role="doc-biblioref">Stock and Watson 2015</a>)</span>. The data are from the 2008 Current Population Survey (CPS) and contain full-time workers aged 25 to 34 years with a high school diploma or a bachelor degree. You can download the data stored as an xlsx-file <code>cps08.xlsx</code> <a href="https://github.com/lidom/Script-Econometrics-MSc/raw/main/379fc0d5299a71ac0f171fbb5afb262829b4e765/data/cps08.xlsx">HERE</a>.</p>
 <p>Let us first prepare the dataset:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## load the 'tidyverse' package</span></span>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## load the 'tidyverse' package</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/message.html">suppressPackageStartupMessages</a></span><span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">## load the 'readxl' package</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://readxl.tidyverse.org">"readxl"</a></span><span class="op">)</span></span>
@@ -2035,7 +2046,7 @@ Important
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">wage</span> <span class="op">~</span> <span class="va">gender</span>, data <span class="op">=</span> <span class="va">cps_2008</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">wage</span> <span class="op">~</span> <span class="va">gender</span>, data <span class="op">=</span> <span class="va">cps_2008</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">lm_obj</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> (Intercept) genderfemale 
@@ -2044,7 +2055,7 @@ Important
 </div>
 <p>To see the numeric values used by <code>R</code>, one can take a look at <code>model.matrix(lm_obj)</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># this is the internally used numeric X-matrix</span></span>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># this is the internally used numeric X-matrix</span></span>
 <span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html">model.matrix</a></span><span class="op">(</span><span class="va">lm_obj</span><span class="op">)</span></span>
 <span><span class="va">X</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>,<span class="op">]</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2059,7 +2070,7 @@ Important
 </div>
 <p>Compare this with the factor variable <code>gender</code> in the dataset <code>cps_2008</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cps_2008</span><span class="op">$</span><span class="va">gender</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cps_2008</span><span class="op">$</span><span class="va">gender</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] male   male   male   male   male   female
 Levels: male female</code></pre>
@@ -2099,7 +2110,7 @@ Example: Interpreting a Dummy Variable – Wages of Women and Men
 </div>
 <p>Since there are no other predictors in this model, the estimates <span class="math inline">\(\hat\beta_1\)</span> and <span class="math inline">\(\hat\beta_1+\hat\beta_2\)</span> are simply the sample means of the wages of the two groups:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">cps_2008</span><span class="op">$</span><span class="va">wage</span>, <span class="va">cps_2008</span><span class="op">$</span><span class="va">gender</span>, <span class="va">mean</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">cps_2008</span><span class="op">$</span><span class="va">wage</span>, <span class="va">cps_2008</span><span class="op">$</span><span class="va">gender</span>, <span class="va">mean</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    male   female 
 20.11387 17.48396 </code></pre>
@@ -2111,7 +2122,7 @@ Example: Interpreting a Dummy Variable – Wages of Women and Men
 <p>Of course, we can also construct a dummy variable for each factor level ourselves. But be careful, and do not step into the <strong>dummy variable trap</strong>!</p>
 <p>Let’s construct the <span class="math inline">\(Y\)</span> variable and the <em>numeric</em> <span class="math inline">\(X\)</span> matrix “by hand”:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Dependent variable</span></span>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Dependent variable</span></span>
 <span><span class="va">Y</span>        <span class="op">&lt;-</span> <span class="va">cps_2008</span><span class="op">$</span><span class="va">wage</span></span>
 <span></span>
 <span><span class="co">## Intercept variable</span></span>
@@ -2128,12 +2139,12 @@ Example: Interpreting a Dummy Variable – Wages of Women and Men
 </div>
 <p>Computing the estimation result for <span class="math inline">\(\beta\)</span> “by hand” yields</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Computing the estimator</span></span>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Computing the estimator</span></span>
 <span><span class="va">beta_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/solve.html">solve</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="va">X</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html">%*%</a></span> <span class="va">Y</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>Error <span class="cf">in</span> <span class="fu">solve.default</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> X) <span class="sc">:</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  Lapack routine dgesv<span class="sc">:</span> system is exactly singular<span class="sc">:</span> U[<span class="dv">3</span>,<span class="dv">3</span>] <span class="ot">=</span> <span class="dv">0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Error <span class="cf">in</span> <span class="fu">solve.default</span>(<span class="fu">t</span>(X) <span class="sc">%*%</span> X) <span class="sc">:</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  Lapack routine dgesv<span class="sc">:</span> system is exactly singular<span class="sc">:</span> U[<span class="dv">3</span>,<span class="dv">3</span>] <span class="ot">=</span> <span class="dv">0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2167,7 +2178,7 @@ Solution
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## New model matrix after dropping X_male:</span></span>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## New model matrix after dropping X_male:</span></span>
 <span><span class="va">X</span>        <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">X_1</span>, <span class="va">X_female</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co">## Computing the estimator</span></span>
@@ -2180,11 +2191,11 @@ X_female -2.629912</code></pre>
 </div>
 </div>
 <p>This gives the same result as computed by <code>R</code>’s <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function using the factor variable <code>gender</code>.</p>
-</section></section><section id="sec-OVB" class="level3" data-number="5.6.2"><h3 data-number="5.6.2" class="anchored" data-anchor-id="sec-OVB">
-<span class="header-section-number">5.6.2</span> Omitted Variables: When Exogeneity Fails</h3>
+</section></section><section id="sec-OVB" class="level3" data-number="5.7.2"><h3 data-number="5.7.2" class="anchored" data-anchor-id="sec-OVB">
+<span class="header-section-number">5.7.2</span> Omitted Variables: When Exogeneity Fails</h3>
 <p>The simple regression of wages on gender compares <em>all</em> women with <em>all</em> men. However, wages also depend on education, and education is not included in the model. Thus, education is part of the error term <span class="math inline">\(\varepsilon_i.\)</span> Is education correlated with gender? Let’s look at the share of workers with a bachelor degree in both groups:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## share of workers with a bachelor degree among men (0) and women (1)</span></span>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## share of workers with a bachelor degree among men (0) and women (1)</span></span>
 <span><span class="va">share_bachelor</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">cps08</span><span class="op">$</span><span class="va">bachelor</span>, <span class="va">cps08</span><span class="op">$</span><span class="va">female</span>, <span class="va">mean</span><span class="op">)</span></span>
 <span><span class="va">share_bachelor</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2213,14 +2224,14 @@ E(\varepsilon_i|\text{Female}_i)\neq 0,
 \text{Wage}_i=\beta_1+\beta_2\,\text{Female}_i+\beta_3\,\text{Bachelor}_i+\varepsilon_i,
 \]</span> where <span class="math inline">\(\text{Bachelor}_i\)</span> is a second binary dummy variable.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_short</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">ahe</span> <span class="op">~</span> <span class="va">female</span>,            data <span class="op">=</span> <span class="va">cps08</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_short</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">ahe</span> <span class="op">~</span> <span class="va">female</span>,            data <span class="op">=</span> <span class="va">cps08</span><span class="op">)</span></span>
 <span><span class="va">lm_long</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">ahe</span> <span class="op">~</span> <span class="va">female</span> <span class="op">+</span> <span class="va">bachelor</span>, data <span class="op">=</span> <span class="va">cps08</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">lm_short</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)      female 
   20.113868   -2.629912 </code></pre>
 </div>
-<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">lm_long</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">lm_long</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)      female    bachelor 
   16.711680   -3.769634    8.098243 </code></pre>
@@ -2258,7 +2269,7 @@ Example: Interpreting a Multiple Regression for Wages
 \text{Wage}_i=\beta_1+\beta_2\,\text{Female}_i+\beta_3\,\text{Bachelor}_i+\beta_4\,\text{Age}_i+\varepsilon_i.
 \]</span></p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">ahe</span> <span class="op">~</span> <span class="va">female</span> <span class="op">+</span> <span class="va">bachelor</span> <span class="op">+</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">cps08</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">ahe</span> <span class="op">~</span> <span class="va">female</span> <span class="op">+</span> <span class="va">bachelor</span> <span class="op">+</span> <span class="va">age</span>, data <span class="op">=</span> <span class="va">cps08</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">lm_full</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)      female    bachelor         age 
@@ -2280,12 +2291,12 @@ Example: Interpreting a Multiple Regression for Wages
 </div>
 </div>
 </div>
-</section><section id="detecting-heteroskedasticity" class="level3" data-number="5.6.3"><h3 data-number="5.6.3" class="anchored" data-anchor-id="detecting-heteroskedasticity">
-<span class="header-section-number">5.6.3</span> Detecting Heteroskedasticity</h3>
+</section><section id="detecting-heteroskedasticity" class="level3" data-number="5.7.3"><h3 data-number="5.7.3" class="anchored" data-anchor-id="detecting-heteroskedasticity">
+<span class="header-section-number">5.7.3</span> Detecting Heteroskedasticity</h3>
 <p>A very simple, but highly effective way to check for heteroskedastic error terms is to plot the residuals. If the model is correct, then the residuals <span class="math inline">\(\hat\varepsilon_i\)</span> are good approximations of the error terms <span class="math inline">\(\varepsilon_i\)</span>. Thus, a plot of the residuals can reveal heteroskedasticity.</p>
 <p>You can use <code>R</code>’s diagnostic plots that can be called using the <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code> method for <code>lm</code>-objects:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="co"># library(devtools)</span></span>
 <span><span class="co"># install_git("https://github.com/ccolonescu/PoEdata")</span></span>
 <span></span>
@@ -2299,7 +2310,7 @@ Example: Interpreting a Multiple Regression for Wages
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">lm_object</span>, which <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2324,11 +2335,11 @@ Note
 <p>Plotting against the fitted values is a smart idea since this also works for multiple predictors <span class="math inline">\(X_{i2},\dots,X_{iK}\)</span> with <span class="math inline">\(K\geq 3\)</span>.</p>
 </div>
 </div>
-</section><section id="sec-NonLinearity" class="level3" data-number="5.6.4"><h3 data-number="5.6.4" class="anchored" data-anchor-id="sec-NonLinearity">
-<span class="header-section-number">5.6.4</span> Checking (Non-)Linearity of the Regression Line</h3>
+</section><section id="sec-NonLinearity" class="level3" data-number="5.7.4"><h3 data-number="5.7.4" class="anchored" data-anchor-id="sec-NonLinearity">
+<span class="header-section-number">5.7.4</span> Checking (Non-)Linearity of the Regression Line</h3>
 <p>To check whether there are non-linear relationships between the outcome and the predictors, one should take a look at the data using a pairs plot, which shows scatter plots for all pairs of variables in a dataset.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">car_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"https://cdn.rawgit.com/lidom/Teaching_Repo/bc692b56/autodata.csv"</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">car_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"https://cdn.rawgit.com/lidom/Teaching_Repo/bc692b56/autodata.csv"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">my_car_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>    <span class="st">"MPG"</span>   <span class="op">=</span> <span class="va">car_data</span><span class="op">$</span><span class="va">MPG.city</span>,</span>
@@ -2338,7 +2349,7 @@ Note
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/pairs.html">pairs</a></span><span class="op">(</span><span class="va">my_car_df</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2372,7 +2383,7 @@ Y_i = \beta_1 + \beta_2 X_{i2} +  \varepsilon_i
 <li>in the diagnostic plot of the residuals <span class="math inline">\(\hat{\varepsilon}_i\)</span> vs.&nbsp;the fitted values <span class="math inline">\(\hat{Y}_i=\hat\beta_1 + \hat\beta_2 X_{i2},\)</span> which shows a systematic U-shaped pattern.</li>
 </ol>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_obj_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">MPG</span> <span class="op">~</span> <span class="va">HP</span>, data <span class="op">=</span> <span class="va">my_car_df</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lm_obj_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">MPG</span> <span class="op">~</span> <span class="va">HP</span>, data <span class="op">=</span> <span class="va">my_car_df</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span>y<span class="op">=</span><span class="va">my_car_df</span><span class="op">$</span><span class="va">MPG</span>, x<span class="op">=</span><span class="va">my_car_df</span><span class="op">$</span><span class="va">HP</span>,</span>
@@ -2385,7 +2396,7 @@ Y_i = \beta_1 + \beta_2 X_{i2} +  \varepsilon_i
 <span>       main <span class="op">=</span> <span class="st">"Simple Linear Regression"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -2414,7 +2425,7 @@ Y_i = \beta_1 + \beta_2 X_{i2} + \beta_3 X_{i2}^2 +  \varepsilon_i.
 <li>in the diagnostic plot of the residuals <span class="math inline">\(\hat{\varepsilon}_i\)</span> vs.&nbsp;the fitted values <span class="math inline">\(\hat{Y}_i=\hat\beta_1 + \hat\beta_2 X_{i2} + \hat\beta_3 X_{i2}^2,\)</span> which no longer shows a systematic pattern.</li>
 </ol>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Adding new variable HP squared:</span></span>
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Adding new variable HP squared:</span></span>
 <span><span class="va">my_car_df</span><span class="op">$</span><span class="va">HP_sq</span> <span class="op">&lt;-</span> <span class="va">car_data</span><span class="op">$</span><span class="va">Horsepower</span><span class="op">^</span><span class="fl">2</span></span>
 <span></span>
 <span><span class="va">lm_obj_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">MPG</span> <span class="op">~</span> <span class="va">HP</span> <span class="op">+</span> <span class="va">HP_sq</span>, data <span class="op">=</span> <span class="va">my_car_df</span><span class="op">)</span></span>
@@ -2434,7 +2445,7 @@ Y_i = \beta_1 + \beta_2 X_{i2} + \beta_3 X_{i2}^2 +  \varepsilon_i.
 <span>       main <span class="op">=</span> <span class="st">"Polynomial Regression (Degree: 2)"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -2463,8 +2474,8 @@ Caution
 </div>
 </div>
 </div>
-</section><section id="behavior-of-the-ols-estimates-for-resampled-data" class="level3" data-number="5.6.5"><h3 data-number="5.6.5" class="anchored" data-anchor-id="behavior-of-the-ols-estimates-for-resampled-data">
-<span class="header-section-number">5.6.5</span> Behavior of the OLS Estimates for Resampled Data</h3>
+</section><section id="behavior-of-the-ols-estimates-for-resampled-data" class="level3" data-number="5.7.5"><h3 data-number="5.7.5" class="anchored" data-anchor-id="behavior-of-the-ols-estimates-for-resampled-data">
+<span class="header-section-number">5.7.5</span> Behavior of the OLS Estimates for Resampled Data</h3>
 <p>Usually, we only observe <em>one</em> estimate <span class="math inline">\(\hat{\beta}\)</span> of <span class="math inline">\(\beta\)</span> computed from <em>one</em> given dataset (one realization of the random sample).</p>
 <p>However, to understand the statistical properties of the estimator <span class="math inline">\(\hat{\beta}\)</span>, we need to view it as a random variable which yields different realizations in repeated samples from the model (<a href="#eq-LinMod" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>). This allows us to ask questions like:</p>
 <div class="spaced-list">
@@ -2475,7 +2486,7 @@ Caution
 </div>
 <p>As in <a href="04-Monte-Carlo-Simulations.html" class="quarto-xref"><span>Chapter 3</span></a>, we can answer these questions for a specific data generating process using a Monte Carlo simulation:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Sample sizes</span></span>
+<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Sample sizes</span></span>
 <span><span class="va">n_small</span>      <span class="op">&lt;-</span>  <span class="fl">30</span> <span class="co"># smallish sample size</span></span>
 <span><span class="va">n_large</span>      <span class="op">&lt;-</span> <span class="fl">100</span> <span class="co"># largish sample size</span></span>
 <span></span>
@@ -2521,7 +2532,7 @@ Caution
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
+<figure class="figure"><p><img src="05-Multiple-Linear-Regression_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="576"></p>
 </figure>
 </div>
 </div>

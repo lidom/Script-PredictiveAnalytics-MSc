@@ -202,7 +202,13 @@ $$
 **Why "orthogonality"?** Two random variables $Z_1$ and $Z_2$ are called **orthogonal** if their cross moment is zero, $E(Z_1Z_2)=0.$ This is the probabilistic analog to two vectors $a,b\in\mathbb{R}^n$ being orthogonal if their inner product is zero, $a^{\top}b=0.$ Part (ii) is the reason why exogeneity is also called "orthogonality assumption."
 :::
 
-Part (iii) of @thm-ExogImplications helps us to think about possible violations of the exogeneity assumption. Any logical implication $A\Rightarrow B$ is equivalent to its **contrapositive** $\text{not }B\Rightarrow\text{not }A.$ Thus,
+#### When Is Exogeneity Violated? {-}
+
+Part (iii) of @thm-ExogImplications helps us to think about potential violations of exogeneity. It states the logical implication $A\Rightarrow B:$
+$$
+\underbrace{E(\varepsilon_i|X_i)=0}_{A} \quad\Rightarrow\quad \underbrace{Cov(X_{ik},\varepsilon_i)=0\;\text{for all}\; k=1,\dots,K}_{B}
+$$
+Any logical implication $A\Rightarrow B$ is equivalent to its **contrapositive** $\text{not }B\Rightarrow\text{not }A.$ Thus,
 $$
 \underbrace{Cov(X_{ik},\varepsilon_i)\neq 0\;\text{for at least one}\; k}_{\text{not } B} \quad\Rightarrow\quad \underbrace{E(\varepsilon_i|X_i)\neq 0}_{\text{not } A}
 $$
@@ -211,7 +217,7 @@ $$
 ::: {.callout-important}
 ## Exogeneity Cannot Be Checked Using the Data
 
-We never observe the error terms $\varepsilon_1,\dots,\varepsilon_n,$ since the true parameters $\beta$ are unknown. Therefore, we cannot use the data to compute the correlations between the predictors and the error term.
+We never observe the error terms $\varepsilon_1,\dots,\varepsilon_n,$ since the true parameters $\beta$ are unknown. Therefore, we cannot use the data to compute an estimate of the correlations $Cov(X_{ij},\varepsilon_i)$ between the predictors and the error term.
 
 The residuals $\hat\varepsilon_i=Y_i-X_i^{\top}\hat\beta$ (see @sec-FittedResid below) do not help either: The residuals are *always* uncorrelated with the predictors, since $\sum_{i=1}^nX_{ik}\hat\varepsilon_i=0$ for all $k=1,\dots,K$ (see @eq-ResidRestrictions below). This holds by construction of the OLS estimator, *no matter* whether exogeneity holds or not.
 
@@ -1209,13 +1215,21 @@ m(x_2,\dots,x_K)
 &=\beta_1+\beta_2x_2+\dots+\beta_Kx_K.
 \end{align*}
 $$
-That is, the predicted value $\hat{m}(x_2,\dots,x_K)$ estimates the **average** of $Y_i$ among all observations with the predictor values $x_2,\dots,x_K.$ This is why changes of the predicted value are interpreted as changes of $Y_i$ **on average**.
+That is, the predicted value 
+$$
+\hat{m}(x_2,\dots,x_K)
+$$ 
+estimates the **mean** of $Y_i$ given the predictor values $X_{i2}=x_2,\dots,X_{iK}=x_K.$ This is why changes of the predicted value are interpreted as changes of $Y_i$ **on average**.
 
 The key question is: *How does the predicted value change if we change one predictor and hold all other predictors fixed* (*ceteris paribus*)? The natural tool for answering this question is the partial derivative.
 
-**Partial Derivative:** The **partial derivative** $\partial\hat{m}/\partial x_k$ is the derivative of $\hat{m}$ with respect to $x_k,$ treating all other predictor values as constants. It measures the rate of change of the predicted value when $x_k$ increases slightly, ceteris paribus.
+**Partial Derivative:** The **partial derivative** 
+$$
+\frac{\partial\hat{m}(x_2,\dots,x_K)}{\partial x_2}
+$$
+is the derivative of $\hat{m}$ with respect to $x_k,$ treating all other predictor values as constants. It measures the rate of change of the predicted value $\hat{m}(x_2,\dots,x_K)$ when $x_k$ increases slightly, ceteris paribus (=keeping everything else constant).
 
-#### Case 1: Constant Effects {-}
+#### Constant Effects {-}
 
 If each predictor enters the model only once, the partial derivative is simply the coefficient:
 $$
@@ -1239,7 +1253,7 @@ since all other terms cancel.
 
 The intercept $\hat\beta_1=\hat{m}(0,\dots,0)$ is the predicted value if all predictors are zero. Often, this is not a meaningful scenario, and then $\hat\beta_1$ is not interpreted on its own.
 
-#### Case 2: Effects That Depend on the Level (Polynomial Regression) {-}
+#### Polynomial Regression: Effects That Depend on the Level {-}
 
 In a polynomial regression, the predictor $x_2$ enters the model twice, since the second predictor is $x_3=x_2^2:$
 $$
@@ -1250,6 +1264,10 @@ $$
 \frac{\partial\hat{m}(x_2)}{\partial x_2}=\hat\beta_2+2\hat\beta_3x_2.
 $$
 This effect is *not* constant: it depends on the level of $x_2.$
+
+**Interpretation:** If $X_{i2}$ increases by one unit from the level $X_{i2}=x_2,$ the predicted value of $Y_i$ changes by about $\hat\beta_2+2\hat\beta_3x_2$ units, i.e., $Y_i$ changes on average by about $\hat\beta_2+2\hat\beta_3x_2$ units.
+
+The word "about" is needed here, since the derivative describes a *small* change of $x_2.$ For a change by one whole unit, it is an approximation.
 
 ::: {.callout-note}
 ## Example: Diminishing Returns to Advertising
@@ -1271,18 +1289,22 @@ x_2=8:&\quad 8-0.7\cdot 8=2.4
 $$
 
 **Interpretation:** For a store that spends 2000 Euro on advertising, an additional 1000 Euro increases the sales on average by about $6.6\cdot 1000=6600$ Euro. For a store that already spends 8000 Euro, the increase is only about 2400 Euro. This is called **diminishing returns**.
-
-The word "about" is needed here, since the derivative describes a *small* change of $x_2.$ For a change by one whole unit, it is an approximation.
 :::
 
 #### Binary Dummy Variables {-}
 
-**Binary Dummy Variable:** A predictor $D_i$ that takes only the values $0$ and $1$ is called a **binary dummy variable**. It indicates whether observation $i$ belongs to a certain group ($D_i=1$) or not ($D_i=0$), e.g., whether a store is located in the city center or not.
-
-A dummy variable cannot change by a small amount; it can only switch from $0$ to $1.$ So, instead of a derivative, we compute the difference. Let the last predictor be a dummy variable, $x_K=d.$ Then
+**Binary Dummy Variable:** A predictor $D_i$ that takes only the values $0$ and $1$ is called a **binary dummy variable**. It indicates whether observation $i$ belongs to a certain group ($D_i=1$) or not ($D_i=0$), e.g., whether a store is located in the city center or not:
 $$
 \begin{align*}
-&\hat{m}(x_2,\dots,x_{K-1},1)-\hat{m}(x_2,\dots,x_{K-1},0)\\[2ex]
+D_i&=1\quad\text{store $i$ is located in the city center}\\[2ex]
+D_i&=0\quad\text{store $i$ is not located in the city center.}
+\end{align*}
+$$
+
+A dummy variable cannot change by a small amount; it can only switch from $0$ to $1.$ So, instead of a derivative, we compute the difference. Let the last predictor $x_K$ be a dummy variable. Then
+$$
+\begin{align*}
+&\hat{m}(x_2,\dots,x_{K-1},x_K=1)-\hat{m}(x_2,\dots,x_{K-1},x_K=0)\\[2ex]
 &=\hat\beta_K\cdot 1-\hat\beta_K\cdot 0\\[2ex]
 &=\hat\beta_K,
 \end{align*}
@@ -1304,7 +1326,11 @@ A retail chain regresses the monthly sales $Y_i$ (in 1000 Euro) of its stores on
 
 The estimated regression function is
 $$
-\hat{Y}_i=20+3\,X_{i2}-1.5\,X_{i3}+4\,X_{i4}.
+\begin{align*}
+\hat{Y}_i
+&=\hat\beta_1+\hat\beta_2X_{i2}+\hat\beta_3X_{i3}+\hat\beta_4X_{i4}\\[2ex]
+&=20+3\,X_{i2}-1.5\,X_{i3}+4\,X_{i4}.
+\end{align*}
 $$
 
 **Interpretation of the coefficients:**
@@ -1338,14 +1364,67 @@ $$
 :::
 :::
 
-::: {.callout-important}
-## When Does the Ceteris Paribus Interpretation Hold?
+#### Interaction Effects {-}
 
-The estimated coefficients always describe how the *predicted* values change. However, they describe how $Y_i$ would change on average if we changed a predictor *only under exogeneity*, since only then does $\hat\beta_k$ estimate the parameter $\beta_k$ of the linear model. If an important factor is omitted, the coefficient of a correlated predictor mixes its own effect with the effect of the omitted factor (see the example "Exogeneity Violated -- Advertising and Store Location" in @sec-LinModAssumptions, and @sec-OVB).
+In the models above, the effect of a predictor $x_2$ is the same in both groups of a dummy variable. For instance, in the store-sales example, an additional 1000 Euro of advertising increases the sales on average by $3000$ Euro, no matter whether a store is located in the city center or not. If we expect the effect of $x_2$ to differ between the two groups, we add an interaction term.
+
+**Interaction Term:** The product $X_{i2}D_i$ of a predictor $X_{i2}$ and a binary dummy variable $D_i$ is called an **interaction term**.
+
+With an interaction term, the estimated regression function is
+$$
+\hat{m}(x_2,d)=\hat\beta_1+\hat\beta_2x_2+\hat\beta_3d+\hat\beta_4x_2d,
+$$
+where $d\in\{0,1\}$ denotes the value of the dummy variable. Now, $x_2$ enters the model twice. The partial derivative gives
+$$
+\begin{align*}
+\frac{\partial\hat{m}(x_2,d)}{\partial x_2}
+&=\hat\beta_2+\hat\beta_4d\\[2ex]
+&=\begin{cases}\hat\beta_2&\text{if } d=0\\ \hat\beta_2+\hat\beta_4&\text{if } d=1.\end{cases}
+\end{align*}
+$$
+
+**Interpretation:** If $X_{i2}$ increases by one unit, $Y_i$ changes on average by $\hat\beta_2$ units in the reference group ($D_i=0$) and by $\hat\beta_2+\hat\beta_4$ units in the group with $D_i=1.$ Thus, $\hat\beta_4$ is the *difference* between the effects of $X_{i2}$ in the two groups.
+
+Likewise, the difference between the two groups now depends on the level of $x_2:$
+$$
+\begin{align*}
+&\hat{m}(x_2,d=1)-\hat{m}(x_2,d=0)\\[2ex]
+&=(\hat\beta_3\cdot 1+\hat\beta_4x_2\cdot 1)-(\hat\beta_3\cdot 0+\hat\beta_4x_2\cdot 0)\\[2ex]
+&=\hat\beta_3+\hat\beta_4x_2.
+\end{align*}
+$$
+So, $\hat\beta_3$ alone is only the group difference at $x_2=0.$
+
+::: {.callout-note}
+## Example: Does Advertising Work Better in the City Center?
+
+Suppose the estimated regression of the sales $Y_i$ (in 1000 Euro) on the advertising expenses $X_{i2}$ (in 1000 Euro), the city-center dummy $D_i,$ and their interaction is
+$$
+\hat{m}(x_2,d)=15+2\,x_2+3\,d+1.5\,x_2d.
+$$
+The partial derivative is
+$$
+\frac{\partial\hat{m}(x_2,d)}{\partial x_2}=2+1.5\,d.
+$$
+So, the effect of advertising depends on the location:
+$$
+\begin{align*}
+d=0:&\quad 2+1.5\cdot 0=2\\[2ex]
+d=1:&\quad 2+1.5\cdot 1=3.5
+\end{align*}
+$$
+
+**Interpretation:** For a store outside the city center, an additional 1000 Euro of advertising increases the sales on average by $2\cdot 1000=2000$ Euro. For a store in the city center, the increase is $3.5\cdot 1000=3500$ Euro, i.e., $\hat\beta_4\cdot 1000=1500$ Euro more.
+:::
+
+::: {.callout-important}
+## When Is the Ceteris Paribus Interpretation Meaningful?
+
+The estimated coefficients $\hat\beta_k$ describe how the *predicted* value $\hat{m}(x_2,\dots,x_K)$ changes if one predictor value $x_k$ changes. However, interpreting these changes as average changes of $Y_i$ is meaningful only **under exogeneity**, since only then does $\hat\beta_k$ actually estimate the parameter $\beta_k$ of the linear model. If, for instance, an important factor is omitted, the coefficient of a correlated predictor mixes its own effect with the effect of the omitted factor (see the example "Exogeneity Violated -- Advertising and Store Location" in @sec-LinModAssumptions, and @sec-OVB).
 :::
 
 
-## Statistical Properties of $\hat\beta$ and the Gauss-Markov Theorem {#sec-GMTheorem}
+## Mean and Variance of $\hat\beta$ {#sec-MeanVarBetaHat}
 
 The OLS estimator $\hat\beta=(X^{\top}X)^{-1}X^{\top}Y$ is a random variable: In a new random sample, we would get a different estimate. In this section, we study its mean and its variance.
 
@@ -1365,6 +1444,7 @@ $$
 $${#eq-betahatminusbeta}
 **In words:** The estimation error $\hat\beta-\beta$ is a weighted sum of the error terms $\varepsilon_1,\dots,\varepsilon_n,$ where the weights depend only on $X.$
 
+<!-- 
 ### Linearity {-}
 
 **Linear Estimator:** An estimator $\tilde\beta$ of $\beta$ is called **linear** (in $Y$) if it can be written as
@@ -1377,7 +1457,8 @@ The OLS estimator is linear, since
 $$
 \hat\beta=\underbrace{(X^{\top}X)^{-1}X^{\top}}_{=C}Y.
 $$
-**In words:** Each $\hat\beta_k$ is a weighted sum of $Y_1,\dots,Y_n.$
+**In words:** Each $\hat\beta_k$ is a weighted sum of $Y_1,\dots,Y_n.$ 
+-->
 
 ### Unbiasedness {-}
 
@@ -1545,7 +1626,7 @@ print(np.sqrt(np.diag(V_hat)))  # standard errors
 :::
 
 
-### The Gauss-Markov Theorem {-}
+## The Gauss-Markov Theorem {#sec-GMTheorem}
 
 ::: {.callout-note  icon=false}
 #
@@ -1575,67 +1656,6 @@ $$
 Var(\tilde{\beta}_k|X) \geq Var(\hat\beta_k | X)\quad\text{for all}\quad k=1,\dots,K.
 $$
 :::
-:::
-
-::: {.callout-note}
-## Example: OLS versus the "Eyeballed" Slope
-
-Consider again the four stores of the running example. Instead of using OLS, one could simply "eyeball" a line through the data points of the first and the last store, $(1,6)$ and $(4,15).$ The slope of this eyeballed line,
-$$
-\tilde\beta_2=\frac{Y_4-Y_1}{X_{42}-X_{12}}=\frac{Y_4-Y_1}{4-1}=-\frac{1}{3}\,Y_1+0\cdot Y_2+0\cdot Y_3+\frac{1}{3}\,Y_4,
-$$
-is also an estimator of $\beta_2.$ Let's compare it with the OLS estimator $\hat\beta_2$ under spherical errors, $Var(\varepsilon|X)=\sigma^2I_4,$ keeping the advertising expenses $X_{i2}=i$ fixed (i.e., conditionally on $X$).
-
-**$\tilde\beta_2$ is linear:** $\tilde\beta_2$ is a weighted sum of $Y_1,\dots,Y_4$ with weights $(-1/3,\,0,\,0,\,1/3).$
-
-**$\tilde\beta_2$ is unbiased:** Plugging in $Y_i=\beta_1+\beta_2X_{i2}+\varepsilon_i$ gives
-$$
-\begin{align*}
-\tilde\beta_2
-&=\frac{(\beta_1+4\beta_2+\varepsilon_4)-(\beta_1+1\beta_2+\varepsilon_1)}{3}\\[2ex]
-&=\frac{3\beta_2+\varepsilon_4-\varepsilon_1}{3}\\[2ex]
-&=\beta_2+\frac{\varepsilon_4-\varepsilon_1}{3}.
-\end{align*}
-$$
-Thus, by exogeneity,
-$$
-E(\tilde\beta_2|X)=\beta_2+\frac{E(\varepsilon_4|X)-E(\varepsilon_1|X)}{3}=\beta_2+\frac{0-0}{3}=\beta_2.
-$$
-
-**Variances:** Since $\varepsilon_1$ and $\varepsilon_4$ are uncorrelated with variance $\sigma^2,$
-$$
-\begin{align*}
-Var(\tilde\beta_2|X)
-&=\frac{1}{9}\big(Var(\varepsilon_4|X)+Var(\varepsilon_1|X)\big)\\[2ex]
-&=\frac{1}{9}\left(\sigma^2+\sigma^2\right)=\frac{2}{9}\,\sigma^2\approx 0.222\,\sigma^2.
-\end{align*}
-$$
-For the OLS estimator, @thm-VarBetaHat and $\big[(X^{\top}X)^{-1}\big]_{22}=4/20$ (Part 6) give
-$$
-Var(\hat\beta_2|X)=\sigma^2\left[(X^{\top}X)^{-1}\right]_{22}=\sigma^2\cdot\frac{4}{20}=0.2\,\sigma^2.
-$$
-So, as promised by the Gauss-Markov Theorem,
-$$
-Var(\tilde\beta_2|X)=0.222\,\sigma^2\;>\;0.2\,\sigma^2=Var(\hat\beta_2|X).
-$$
-The eyeballed slope uses only the first and the last store and ignores the information in stores 2 and 3. OLS uses all four stores.
-
-**Monte Carlo check** (with $\beta=(2,3)^{\top}$ and $\sigma^2=2$, so $Var(\tilde\beta_2|X)\approx 0.444$ and $Var(\hat\beta_2|X)=0.4$):
-
-```{r}
-set.seed(321)
-B          <- 10000          # Monte Carlo repetitions
-X_2        <- c(1, 2, 3, 4)  # fixed advertising expenses
-beta_tilde <- numeric(B)
-beta_hat   <- numeric(B)
-for(b in 1:B){
-  Y             <- 2 + 3 * X_2 + rnorm(4, mean = 0, sd = sqrt(2))
-  beta_tilde[b] <- (Y[4] - Y[1]) / 3
-  beta_hat[b]   <- coef(lm(Y ~ X_2))[2]
-}
-c(mean(beta_tilde), mean(beta_hat))   # both approx. 3 (unbiased)
-c(var(beta_tilde),  var(beta_hat))    # approx. 0.444 versus 0.4
-```
 :::
 
 ::: {.callout-tip collapse="true"}
