@@ -43,9 +43,9 @@ $$
 for all $i=1,\dots,n.$ We ***always* assume** that $X_{i1}=1$ for all $i,$ unless otherwise stated.
 
 ::: {.spaced-list}
-* $Y_i$ is called "dependent variable" or "outcome variable" or "regressand".
-* $X_{ik}$ is called the $k$th "independent variable" or "predictor variable" or "regressor" or "explanatory variable" or "control variable."
-* $\varepsilon_i$ denotes the statistical error term. It collects everything in $Y_i$ that is not captured by the model part $\sum_{k=1}^K\beta_k X_{ik};$ that is, all other factors that affect $Y_i$ but are not included as predictors, for instance, because they were not measured or cannot be measured at all.
+* $Y_i$ is called "outcome variable" or "regressand".
+* $X_{ik}$ is called the $k$th "predictor variable" or "regressor" or "explanatory variable" or "control variable."
+* $\varepsilon_i=Y_i-\sum_{k=1}^K\beta_k X_{ik}$ denotes the statistical error term. It collects everything in $Y_i$ that is not captured by the model part $\sum_{k=1}^K\beta_k X_{ik};$ that is, all other factors that affect $Y_i$ but are not included as predictors, for instance, because they were not measured or cannot be measured at all.
 :::
 
 
