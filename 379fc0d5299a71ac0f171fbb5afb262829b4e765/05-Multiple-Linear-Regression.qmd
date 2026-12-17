@@ -49,7 +49,7 @@ for all $i=1,\dots,n.$ We ***always* assume** that $X_{i1}=1$ for all $i,$ unles
 :::
 
 
-#### **The Model in Matrix Notation** {-}
+#### **The Model in Vector/Matrix Notation** {-}
 
 As in @sec-matrixAlgebra, we write @eq-LinMod using matrix notation
 $$
